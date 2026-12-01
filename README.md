@@ -13,8 +13,12 @@ Stripe handles payments.
 | `infra/` | Deployment role |
 
 - The bucket has "staging" in its name, but **it serves the live site**.
-- The home page uses the staging API. `/cards/` uses the production API. This was already the case before
-  the move to GitHub.
+- The home page and `/cards/` use the production API. The home page shows draft cards from `catalog.json`,
+  with no prices or checkout. `/cards/` shows cards from the production table, which is empty.
+- Before selling a card, set its real price and add it to the production table. Never sell one at the
+  placeholder price in `catalog.json`.
+- `404.html` is ready for missing pages. To use it, set CloudFront to show it for 403 and 404
+  errors. Make that change in the `awsrepo` Terraform on the computer that has its state.
 - Stripe keys stay in AWS Secrets Manager. Never add them to this repository. The deployment role cannot
   read them.
 - Existing AWS resources are managed by the Terraform in `alanray31/awsrepo` under `infra/terraform/`. Its

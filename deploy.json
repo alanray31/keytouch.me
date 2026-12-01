@@ -6,6 +6,12 @@
   "protected_keys": [],
   "objects": [
     {
+      "key": "404.html",
+      "file": "404.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public, max-age=60"
+    },
+    {
       "key": "ai",
       "file": "ai/index.html",
       "content_type": "text/html; charset=utf-8",
@@ -208,7 +214,7 @@
   "smoke_tests": [
     {
       "url": "https://keytouch.me/",
-      "contains": "KEYTOUCH"
+      "contains": "/config.js?v=2"
     },
     {
       "url": "https://keytouch.me/cards/",
@@ -229,6 +235,14 @@
     {
       "url": "https://keytouch.me/ai",
       "contains": "Keytouch AI"
+    },
+    {
+      "url": "https://keytouch.me/config.js",
+      "contains": "x95spjuk36"
+    },
+    {
+      "url": "https://keytouch.me/404.html",
+      "contains": "Page not found"
     }
   ]
 }
