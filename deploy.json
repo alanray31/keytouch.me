@@ -6,6 +6,18 @@
   "protected_keys": [],
   "objects": [
     {
+      "key": "ai",
+      "file": "ai/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "ai/",
+      "file": "ai/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
       "key": "ai/index.html",
       "file": "ai/index.html",
       "content_type": "text/html; charset=utf-8",
@@ -209,6 +221,14 @@
     {
       "url": "https://x95spjuk36.execute-api.us-east-1.amazonaws.com/catalog",
       "contains": "\"items\""
+    },
+    {
+      "url": "https://keytouch.me/ai/",
+      "contains": "Keytouch AI"
+    },
+    {
+      "url": "https://keytouch.me/ai",
+      "contains": "Keytouch AI"
     }
   ]
 }
