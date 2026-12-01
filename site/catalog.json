@@ -1,0 +1,72 @@
+[
+  {
+    "id": "yiddi-cappe",
+    "name": "Yiddi Cappe",
+    "description": "2021 Bowman Heritage Chrome Yellow Refractor /75",
+    "grade": "PSA 9",
+    "cert": "75391871",
+    "price": 12900,
+    "images": [
+      "/cards/yiddi-cappe-1.webp",
+      "/cards/yiddi-cappe-2.webp"
+    ],
+    "status": "draft",
+    "quantity": 1
+  },
+  {
+    "id": "jordan-lawlar",
+    "name": "Jordan Lawlar",
+    "description": "2021 Bowman Draft 1st Bowman #BD194",
+    "grade": "PSA 10",
+    "cert": "74186965",
+    "price": 6900,
+    "images": [
+      "/cards/jordan-lawlar-1.webp",
+      "/cards/jordan-lawlar-2.webp"
+    ],
+    "status": "draft",
+    "quantity": 1
+  },
+  {
+    "id": "chris-olave",
+    "name": "Chris Olave",
+    "description": "2022 Donruss Optic Elite Series Purple Stars /25",
+    "grade": "PSA 10",
+    "cert": "77825160",
+    "price": 8900,
+    "images": [
+      "/cards/chris-olave-1.webp",
+      "/cards/chris-olave-2.webp"
+    ],
+    "status": "draft",
+    "quantity": 1
+  },
+  {
+    "id": "joe-nuxhall",
+    "name": "Joe Nuxhall",
+    "description": "1960 Topps #282",
+    "grade": "PSA 6",
+    "cert": "76610909",
+    "price": 3900,
+    "images": [
+      "/cards/joe-nuxhall-1.webp",
+      "/cards/joe-nuxhall-2.webp"
+    ],
+    "status": "draft",
+    "quantity": 1
+  },
+  {
+    "id": "emmitt-smith",
+    "name": "Emmitt Smith",
+    "description": "2000 Collectors Edge Masters Legends /5000",
+    "grade": "PSA 8.5",
+    "cert": "76772876",
+    "price": 3900,
+    "images": [
+      "/cards/emmitt-smith-1.webp",
+      "/cards/emmitt-smith-2.webp"
+    ],
+    "status": "draft",
+    "quantity": 1
+  }
+]

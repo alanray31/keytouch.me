@@ -1,0 +1,214 @@
+{
+  "account": "856551316572",
+  "region": "us-east-1",
+  "bucket": "keytouch-cards-staging-sitebucket-crt0pcruekrg",
+  "distribution": "E1PWKMVOR1O3KA",
+  "protected_keys": [],
+  "objects": [
+    {
+      "key": "ai/index.html",
+      "file": "ai/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "app.js",
+      "file": "app.js",
+      "content_type": "text/javascript"
+    },
+    {
+      "key": "cards",
+      "file": "cards/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public,max-age=60"
+    },
+    {
+      "key": "cards/",
+      "file": "cards/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public,max-age=60"
+    },
+    {
+      "key": "cards/app.js",
+      "file": "cards/app.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public,max-age=60"
+    },
+    {
+      "key": "cards/chris-olave-1.webp",
+      "file": "cards/img/chris-olave-1.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "cards/chris-olave-2.webp",
+      "file": "cards/img/chris-olave-2.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "cards/config.js",
+      "file": "cards/config.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public,max-age=60"
+    },
+    {
+      "key": "cards/emmitt-smith-1.webp",
+      "file": "cards/img/emmitt-smith-1.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "cards/emmitt-smith-2.webp",
+      "file": "cards/img/emmitt-smith-2.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "cards/img/chris-olave-1.webp",
+      "file": "cards/img/chris-olave-1.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/chris-olave-2.webp",
+      "file": "cards/img/chris-olave-2.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/emmitt-smith-1.webp",
+      "file": "cards/img/emmitt-smith-1.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/emmitt-smith-2.webp",
+      "file": "cards/img/emmitt-smith-2.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/joe-nuxhall-1.webp",
+      "file": "cards/img/joe-nuxhall-1.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/joe-nuxhall-2.webp",
+      "file": "cards/img/joe-nuxhall-2.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/jordan-lawlar-1.webp",
+      "file": "cards/img/jordan-lawlar-1.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/jordan-lawlar-2.webp",
+      "file": "cards/img/jordan-lawlar-2.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/yiddi-cappe-1.webp",
+      "file": "cards/img/yiddi-cappe-1.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/yiddi-cappe-2.webp",
+      "file": "cards/img/yiddi-cappe-2.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/index.html",
+      "file": "cards/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "public,max-age=60"
+    },
+    {
+      "key": "cards/joe-nuxhall-1.webp",
+      "file": "cards/img/joe-nuxhall-1.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "cards/joe-nuxhall-2.webp",
+      "file": "cards/img/joe-nuxhall-2.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "cards/jordan-lawlar-1.webp",
+      "file": "cards/img/jordan-lawlar-1.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "cards/jordan-lawlar-2.webp",
+      "file": "cards/img/jordan-lawlar-2.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "cards/style.css",
+      "file": "cards/style.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public,max-age=60"
+    },
+    {
+      "key": "cards/yiddi-cappe-1.webp",
+      "file": "cards/img/yiddi-cappe-1.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "cards/yiddi-cappe-2.webp",
+      "file": "cards/img/yiddi-cappe-2.webp",
+      "content_type": "image/webp"
+    },
+    {
+      "key": "catalog.json",
+      "file": "catalog.json",
+      "content_type": "application/json"
+    },
+    {
+      "key": "config.js",
+      "file": "config.js",
+      "content_type": "text/javascript"
+    },
+    {
+      "key": "index.html",
+      "file": "index.html",
+      "content_type": "text/html"
+    },
+    {
+      "key": "style.css",
+      "file": "style.css",
+      "content_type": "text/css"
+    }
+  ],
+  "functions": [
+    {
+      "name": "keytouch-cards-prod-api",
+      "source": "backend/prod"
+    },
+    {
+      "name": "keytouch-cards-staging-ApiFunction-UNHtWGHXKdhD",
+      "source": "backend/staging"
+    }
+  ],
+  "smoke_tests": [
+    {
+      "url": "https://keytouch.me/",
+      "contains": "KEYTOUCH"
+    },
+    {
+      "url": "https://keytouch.me/cards/",
+      "contains": "/cards/app.js"
+    },
+    {
+      "url": "https://keytouch.me/cards",
+      "contains": "/cards/app.js"
+    },
+    {
+      "url": "https://x95spjuk36.execute-api.us-east-1.amazonaws.com/catalog",
+      "contains": "\"items\""
+    }
+  ]
+}

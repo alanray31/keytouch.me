@@ -1,0 +1,1 @@
+window.KEYTOUCH_API='https://yawyuee1a0.execute-api.us-east-1.amazonaws.com';

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keytouch Cards | Every Card Has a Story</title>
+<meta name="description" content="Keytouch Cards: hand-selected, professionally graded sports cards. Each card is one of a kind, photographed individually, with secure checkout by Stripe.">
+<link rel="canonical" href="https://keytouch.me/cards/">
+<meta property="og:title" content="Keytouch Cards">
+<meta property="og:description" content="Hand-selected, professionally graded sports cards.">
+<meta property="og:url" content="https://keytouch.me/cards/">
+<link rel="stylesheet" href="/cards/style.css">
+</head>
+<body>
+<header>
+  <a href="/" class="home" aria-label="Keytouch home">KEYTOUCH <span>CARDS</span></a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="#vault">The Vault</a></nav>
+</header>
+<div id="banner" class="banner" role="status" hidden></div>
+<section class="hero">
+  <small>THE COLLECTOR'S EDGE</small>
+  <h1>Every Card<br><em>Has a Story.</em></h1>
+  <p>Hand-selected sports cards, professionally graded and photographed individually.</p>
+  <a href="#vault">Explore the vault</a>
+</section>
+<main id="vault">
+  <div class="heading">
+    <h2>Featured collectibles</h2>
+    <input id="search" type="search" aria-label="Search inventory" placeholder="Search players, sets or grades">
+  </div>
+  <div id="grid" class="grid" aria-live="polite"></div>
+  <p class="disclaimer">Each card is one of a kind and shown in its actual photos. Grading cert numbers are listed so you can verify them with the grading company.</p>
+</main>
+<button id="chat-toggle" aria-label="Open Keytouch assistant">Ask Keytouch AI</button>
+<aside id="chat" hidden aria-label="Keytouch assistant">
+  <h3>Keytouch AI Concierge <button id="close" aria-label="Close">×</button></h3>
+  <div id="history" role="log" aria-live="polite">Hi! Ask me to find a card, player, sport, or grade.</div>
+  <form id="chat-form"><input id="message" maxlength="500" placeholder="What are you collecting?" aria-label="Message" required><button>Send</button></form>
+</aside>
+<footer>KEYTOUCH CARDS · Every Card Has a Story. · Secure checkout by Stripe.</footer>
+<script src="/cards/config.js"></script>
+<script src="/cards/app.js" defer></script>
+</body>
+</html>
