@@ -216,7 +216,7 @@
       const t = el('div', 'total'); t.append(el('span', '', 'Total'), el('span', '', money(total)));
       inner.append(el('div', 'small', 'Shipping: Free (U.S. only)'), t);
       const go = el('button', 'btn primary', 'Secure checkout'); go.type = 'button'; go.onclick = () => checkout(go);
-      inner.append(go, el('p', 'note', 'You will finish on Stripe\'s secure checkout page. Cards are held for you for about 30 minutes while you pay.'));
+      inner.append(el('p', 'final-note', 'All sales are final. No returns or exchanges.'), go, el('p', 'note', 'You will finish on Stripe\'s secure checkout page. Cards are held for you for about 30 minutes while you pay.'));
     }
     dlg.replaceChildren(close, inner);
     if (!dlg.open) dlg.showModal();

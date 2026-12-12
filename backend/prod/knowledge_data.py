@@ -14,7 +14,7 @@ FACTS = [
  {
   "id": "shipping",
   "title": "Shipping",
-  "text": "Cards ship free within the United States; shipping is included in each card's price. Checkout accepts U.S. shipping addresses only. Cards ship in a penny sleeve, toploader and team bag."
+  "text": "Cards ship free within the United States by USPS; shipping is included in each card's price. Checkout accepts U.S. shipping addresses only. Cards ship in a penny sleeve, toploader and team bag."
  },
  {
   "id": "checkout",
@@ -45,6 +45,16 @@ FACTS = [
   "id": "game",
   "title": "Polly & Piper game",
   "text": "Keytouch also has a free 3D browser game, Polly & Piper, at keytouch.me/polly. Polly and her friend Piper run, ski and kick soccer balls through eight worlds. It works on phones and computers."
+ },
+ {
+  "id": "returns",
+  "title": "Returns and exchanges",
+  "text": "All sales are final. Keytouch does not accept returns or exchanges. Every card is shown front and back in real photos so shoppers can look closely before buying."
+ },
+ {
+  "id": "order-status",
+  "title": "Order status and tracking",
+  "text": "There are no customer accounts. After payment, Stripe emails the receipt. Cards ship by USPS, and the tracking number is emailed from a be-fierce.com email address when the order ships. For other order questions, call or text 707-818-2526."
  }
 ]
-UNCONFIRMED_TOPICS = ["Returns and exchanges", "Handling and delivery time, carrier, tracking", "Sales tax", "Order status and accounts", "Holds, offers, trades and buying collections"]
+UNCONFIRMED_TOPICS = ["Handling time and delivery estimate", "Sales tax", "Holds, offers, trades and buying collections"]

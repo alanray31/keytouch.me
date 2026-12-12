@@ -21,8 +21,8 @@
     {
       "id": "shipping",
       "title": "Shipping",
-      "text": "Cards ship free within the United States; shipping is included in each card's price. Checkout accepts U.S. shipping addresses only. Cards ship in a penny sleeve, toploader and team bag.",
-      "source": "site/index.html (promise strip), backend/prod/handler.py (shipping_address_collection US, free shipping option)",
+      "text": "Cards ship free within the United States by USPS; shipping is included in each card's price. Checkout accepts U.S. shipping addresses only. Cards ship in a penny sleeve, toploader and team bag.",
+      "source": "Owner (Alan) in chat, 2026-12-12; checkout code",
       "last_verified": "2026-12-12",
       "status": "active"
     },
@@ -77,20 +77,19 @@
     {
       "id": "returns",
       "title": "Returns and exchanges",
-      "text": "",
-      "source": "No return or exchange policy is published on the site or approved in the repository.",
+      "text": "All sales are final. Keytouch does not accept returns or exchanges. Every card is shown front and back in real photos so shoppers can look closely before buying.",
+      "source": "Owner (Alan) in chat, 2026-12-12",
       "last_verified": "2026-12-12",
-      "status": "unresolved",
-      "needs": "Owner to approve a return/exchange policy (e.g. accepted or not, time window, condition, who pays return shipping)."
+      "status": "active"
     },
     {
       "id": "shipping-time",
-      "title": "Handling and delivery time, carrier, tracking",
+      "title": "Handling time and delivery estimate",
       "text": "",
       "source": "Not published. (The eBay draft CSV uses USPS Ground Advantage and 2-day handling, but that is an unapproved draft, not a store policy.)",
       "last_verified": "2026-12-12",
       "status": "unresolved",
-      "needs": "Owner to confirm handling time, carrier, tracking and delivery estimates."
+      "needs": "Owner to confirm how soon orders ship and the USPS service and delivery estimate."
     },
     {
       "id": "sales-tax",
@@ -99,16 +98,15 @@
       "source": "Stripe Tax is not enabled on the account; no tax policy is published.",
       "last_verified": "2026-12-12",
       "status": "unresolved",
-      "needs": "Owner to decide whether sales tax is collected."
+      "needs": "Owner asked for 10% sales tax (2026-12-12). Idaho is 6% and destination-based, so the rate and method must be confirmed and checkout updated before Maggie states a tax policy."
     },
     {
       "id": "order-status",
-      "title": "Order status and accounts",
-      "text": "",
-      "source": "The site has no order lookup or customer accounts; there is no support email address on the site.",
+      "title": "Order status and tracking",
+      "text": "There are no customer accounts. After payment, Stripe emails the receipt. Cards ship by USPS, and the tracking number is emailed from a be-fierce.com email address when the order ships. For other order questions, call or text 707-818-2526.",
+      "source": "Owner (Alan) in chat, 2026-12-12",
       "last_verified": "2026-12-12",
-      "status": "unresolved",
-      "needs": "Owner to confirm how shoppers check order status (phone/text only?) and whether to publish a support email."
+      "status": "active"
     },
     {
       "id": "card-hold-offers",

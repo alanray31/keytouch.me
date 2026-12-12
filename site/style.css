@@ -169,3 +169,8 @@ dl.specs dt{color:var(--ink-soft)}dl.specs dd{margin:0;font-weight:600}
 .suggest{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .suggest .chip{font-size:12.5px;padding:6px 10px}
 #chat .fine{margin:8px 0 0;font-size:11.5px;color:var(--ink-soft)}
+
+/* No-returns policy */
+.promise .final strong{color:var(--fierce,#b8323f)}
+.final-note{margin:0 0 10px;font-weight:800;color:var(--ink)}
+footer strong{font-weight:800}

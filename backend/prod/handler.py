@@ -114,7 +114,8 @@ def handler(event, context):
 # ---------------------------------------------------------------- catalog (public read)
 PUBLIC_FIELDS = ('id', 'name', 'description', 'grade', 'cert', 'price', 'images', 'status',
                  'category', 'title', 'details', 'rookie', 'comp', 'shipping', 'sides')
-MAX_CART = 5  # Stripe metadata values are limited to 500 characters; 5 ids of <= 80 fit
+MAX_CART = 5
+NO_RETURNS = 'All sales are final. No returns or exchanges.'  # Stripe metadata values are limited to 500 characters; 5 ids of <= 80 fit
 LISTED = ('active', 'reserved', 'sold')
 
 
@@ -259,9 +260,10 @@ def checkout(data):
         'allowed_payment_method_types[0]': 'card',
         'shipping_address_collection[allowed_countries][0]': 'US',
         'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
-        'shipping_options[0][shipping_rate_data][display_name]': 'Free U.S. shipping',
+        'shipping_options[0][shipping_rate_data][display_name]': 'Free U.S. shipping (USPS)',
         'shipping_options[0][shipping_rate_data][fixed_amount][amount]': '0',
         'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd',
+        'custom_text[submit][message]': NO_RETURNS + ' Tracking is emailed when your order ships by USPS.',
     }
     for n, item in enumerate(items):
         label = (str(item.get('title') or item.get('name', 'Card')) + ' ' + str(item.get('grade', ''))).strip()
