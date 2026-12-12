@@ -148,7 +148,8 @@ def catalog():
             if row['status'] == 'reserved':
                 # A hold whose window has passed can be reclaimed by checkout, so show it for sale
                 # even if Stripe's expiry webhook never arrived.
-                row['status'] = 'active' if int(i.get('reserved_until', 0)) < now else 'on_hold'
+                # Same rule as checkout's reclaim condition: needs a reserved_until that has passed.
+                row['status'] = 'active' if 'reserved_until' in i and int(i['reserved_until']) < now else 'on_hold'
             out.append(row)
         out.sort(key=lambda r: (r['status'] != 'active', r.get('name', '')))
         r = response(200, {'items': out})
