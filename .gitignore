@@ -8,3 +8,4 @@ __pycache__/
 *.tfstate.*
 *.tfplan
 *.zip
+game/node_modules/
