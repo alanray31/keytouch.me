@@ -14,7 +14,7 @@ Card status lifecycle (single DynamoDB table, key 'id'):
 Env vars: TABLE_NAME, SITE_ORIGIN, STRIPE_SECRET_ARN, STRIPE_WEBHOOK_SECRET_ARN,
           optional RETURN_PATH (default '/'), BEDROCK_MODEL_ID.
 """
-import os, json, hmac, hashlib, time, urllib.request, urllib.parse, base64, logging
+import os, json, hmac, hashlib, time, urllib.request, urllib.parse, urllib.error, base64, logging
 import boto3
 from botocore.exceptions import ClientError
 
@@ -65,8 +65,17 @@ def stripe(method, path, params=None, idem=None):
     if idem:
         headers['Idempotency-Key'] = idem
     req = urllib.request.Request('https://api.stripe.com/v1' + path, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=12) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=12) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            err = json.load(e).get('error', {})
+            log.error('stripe_error status=%s type=%s code=%s param=%s message=%s', e.code, err.get('type'),
+                      err.get('code'), err.get('param'), str(err.get('message', ''))[:300])
+        except Exception:
+            log.error('stripe_error status=%s', e.code)
+        raise
 
 
 def handler(event, context):
@@ -243,7 +252,8 @@ def checkout(data):
         'metadata[reservation]': token,
         'payment_intent_data[metadata][card_id]': ids[0],
         'payment_intent_data[metadata][card_ids]': ','.join(ids),
-        'payment_method_types[0]': 'card',
+        # Stripe removed payment_method_types on Checkout Sessions (changelog 2026-09-30); this replaces it.
+        'allowed_payment_method_types[0]': 'card',
         'shipping_address_collection[allowed_countries][0]': 'US',
         'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
         'shipping_options[0][shipping_rate_data][display_name]': 'Free U.S. shipping',
