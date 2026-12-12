@@ -3,42 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Keytouch Cards | Every Card Has a Story</title>
-<meta name="description" content="Keytouch Cards: hand-selected, professionally graded sports cards. Each card is one of a kind, photographed individually, with secure checkout by Stripe.">
+<title>Sports Cards | Keytouch</title>
+<meta name="description" content="Shop Keytouch sports cards: real front and back photos, recent sold comps, free U.S. shipping and secure checkout by Stripe.">
 <link rel="canonical" href="https://keytouch.me/cards/">
-<meta property="og:title" content="Keytouch Cards">
-<meta property="og:description" content="Hand-selected, professionally graded sports cards.">
+<meta property="og:title" content="Keytouch Sports Cards">
+<meta property="og:description" content="Real photos, recent sold comps, free U.S. shipping and secure Stripe checkout.">
 <meta property="og:url" content="https://keytouch.me/cards/">
-<link rel="stylesheet" href="/cards/style.css">
+<meta name="theme-color" content="#fdebe7">
+<link rel="stylesheet" href="/cards/style.css?v=3">
 </head>
-<body>
-<header>
-  <a href="/" class="home" aria-label="Keytouch home">KEYTOUCH <span>CARDS</span></a>
-  <nav aria-label="Primary"><a href="/">Home</a><a href="#vault">The Vault</a></nav>
-</header>
-<div id="banner" class="banner" role="status" hidden></div>
-<section class="hero">
-  <small>THE COLLECTOR'S EDGE</small>
-  <h1>Every Card<br><em>Has a Story.</em></h1>
-  <p>Hand-selected sports cards, professionally graded and photographed individually.</p>
-  <a href="#vault">Explore the vault</a>
-</section>
-<main id="vault">
-  <div class="heading">
-    <h2>Featured collectibles</h2>
-    <input id="search" type="search" aria-label="Search inventory" placeholder="Search players, sets or grades">
+<body data-page="shop">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Keytouch home"><span class="mark" aria-hidden="true"></span><span>KEYTOUCH<small>by Im A Daisy</small></span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/cards/" aria-current="page">Sports Cards</a><a href="/#daisy">Im A Daisy</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="cart-btn" id="cart-open" type="button" aria-label="Open cart">Cart <span class="count" id="cart-count">0</span></button>
   </div>
-  <div id="grid" class="grid" aria-live="polite"></div>
-  <p class="disclaimer">Each card is one of a kind and shown in its actual photos. Grading cert numbers are listed so you can verify them with the grading company.</p>
+</header>
+<div id="banner" class="banner" role="status" hidden><div class="wrap" id="banner-text"></div></div>
+
+<main id="main">
+<section class="band" style="padding-bottom:20px">
+  <div class="wrap">
+    <span class="eyebrow">Sports Cards</span>
+    <h1 style="font-size:clamp(38px,6vw,64px);margin:12px 0 10px">The card case</h1>
+    <p class="small" style="font-size:17px;max-width:620px">Every card is one of a kind and shown front and back. Tap a card for details and its most recent verified sale. Free U.S. shipping is included in every price.</p>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="tools" role="toolbar" aria-label="Filter cards">
+      <button class="chip" type="button" data-sport="" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-sport="Football" aria-pressed="false">Football</button>
+      <button class="chip" type="button" data-sport="Baseball" aria-pressed="false">Baseball</button>
+      <button class="chip" type="button" data-sport="Soccer" aria-pressed="false">Soccer</button>
+      <input id="search" class="search" type="search" aria-label="Search cards" placeholder="Search players, sets, teams">
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <p class="note" style="margin-top:22px">Cards marked "Coming soon" are previews and can't be bought yet. Sold comps are past sales of the same card from public sales records, shown for reference. They are not guarantees of value.</p>
+  </div>
+</section>
 </main>
-<button id="chat-toggle" aria-label="Open Keytouch assistant">Ask Keytouch AI</button>
+
+<footer><div class="wrap"><span>KEYTOUCH · run by Im A Daisy · P.O. Box 51, Eagle, Idaho</span><span>Free U.S. shipping on cards · Secure checkout by Stripe · <a href="tel:+17078182526">707-818-2526</a></span></div></footer>
+
+<dialog id="detail" aria-label="Card details"></dialog>
+<dialog id="cart" class="drawer" aria-label="Cart"></dialog>
+
+<button id="chat-toggle" type="button" aria-label="Open Keytouch assistant">Ask Keytouch AI</button>
 <aside id="chat" hidden aria-label="Keytouch assistant">
-  <h3>Keytouch AI Concierge <button id="close" aria-label="Close">×</button></h3>
-  <div id="history" role="log" aria-live="polite">Hi! Ask me to find a card, player, sport, or grade.</div>
+  <h3>Keytouch AI <button id="close" type="button" aria-label="Close">×</button></h3>
+  <div id="history" role="log" aria-live="polite">Hi! Ask me to find a card, player, sport or set.</div>
   <form id="chat-form"><input id="message" maxlength="500" placeholder="What are you collecting?" aria-label="Message" required><button>Send</button></form>
 </aside>
-<footer>KEYTOUCH CARDS · Every Card Has a Story. · Secure checkout by Stripe.</footer>
-<script src="/cards/config.js"></script>
-<script src="/cards/app.js" defer></script>
+<script src="/cards/config.js?v=3" defer></script>
+<script src="/cards/app.js?v=3" defer></script>
 </body>
 </html>

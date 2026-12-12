@@ -1,0 +1,236 @@
+[
+  {
+    "id": "kw3-2022-onyx-vintage-vakw",
+    "name": "Kenneth Walker III",
+    "status": "draft",
+    "category": "sports-cards",
+    "description": "2022 Onyx Vintage Football on-card autograph, card VAKW, Michigan State.",
+    "grade": "Raw",
+    "price": 2499,
+    "images": [
+      "/cards/img/kenneth-walker-iii-onyx-auto-front.webp",
+      "/cards/img/kenneth-walker-iii-onyx-auto-back.webp"
+    ],
+    "sides": [
+      "back",
+      "front"
+    ],
+    "title": "2022 Onyx Vintage Football Kenneth Walker III",
+    "details": {
+      "sport": "Football",
+      "year": "2022",
+      "manufacturer": "Onyx Authenticated",
+      "set": "Onyx Vintage Football",
+      "insert": "Onyx Autograph (on-card)",
+      "parallel": "Base autograph (no serial number visible)",
+      "card_number": "VAKW",
+      "autograph": "On-card, blue ink",
+      "team": "Michigan State Spartans (college uniform)",
+      "condition_notes": "Ungraded, stored in a toploader. Corners and edges look clean in the photos; surface not inspected under magnification."
+    },
+    "rookie": false,
+    "comp": {
+      "market_note": "No verified sold comp found for VAKW. One active eBay listing asked $23.50 + $6.67 shipping (an asking price, not a sale).",
+      "match_quality": "none"
+    },
+    "shipping": "Free U.S. shipping",
+    "quantity": 1
+  },
+  {
+    "id": "jsn-2023-mosaic-331-green-swirl-auto-12-15",
+    "name": "Jaxon Smith-Njigba",
+    "status": "draft",
+    "category": "sports-cards",
+    "description": "2023 Panini Mosaic Rookie Autograph #331, Green Swirl, serial 12/15.",
+    "grade": "Raw",
+    "price": 18900,
+    "images": [
+      "/cards/img/jaxon-smith-njigba-mosaic-auto-front.webp",
+      "/cards/img/jaxon-smith-njigba-mosaic-auto-back.webp"
+    ],
+    "sides": [
+      "back",
+      "front"
+    ],
+    "title": "2023 Mosaic Jaxon Smith-Njigba",
+    "details": {
+      "sport": "Football",
+      "year": "2023",
+      "manufacturer": "Panini",
+      "set": "Mosaic",
+      "insert": "Rookie Autographs",
+      "parallel": "Green Swirl Mosaic Prizm (FOTL)",
+      "card_number": "331",
+      "serial": "12/15",
+      "autograph": "On-card",
+      "team": "Seattle Seahawks",
+      "condition_notes": "Ungraded, in a toploader inside a sleeve. The top edge of the card is outside the front photo, so the top corners are not shown; reshoot before listing on eBay."
+    },
+    "rookie": true,
+    "comp": {
+      "market_note": "Exact card and parallel. The newest sale found is eight months old; shipping amounts were not shown.",
+      "match_quality": "exact",
+      "last_sold": {
+        "price": 23550,
+        "date": "2025-04-11",
+        "type": "Auction",
+        "grade": "Raw",
+        "source": "collectibles.com sales history (eBay)",
+        "url": "https://collectibles.com/2023-panini-mosaic-rookie-autographs-mosaic-green-swirl-331-jaxon-smith-njigba"
+      },
+      "range": {
+        "low": 10750,
+        "high": 23550,
+        "from": "2023-12-24",
+        "to": "2025-04-11",
+        "count": 4
+      }
+    },
+    "shipping": "Free U.S. shipping",
+    "quantity": 1
+  },
+  {
+    "id": "chas-mccormick-2022-finest-fa-ch-blue-150",
+    "name": "Chas McCormick",
+    "status": "draft",
+    "category": "sports-cards",
+    "description": "2022 Topps Finest Autographs FA-CH Blue Refractor, rookie, serial 016/150.",
+    "grade": "Raw",
+    "price": 2999,
+    "images": [
+      "/cards/img/chas-mccormick-finest-auto-front.webp",
+      "/cards/img/chas-mccormick-finest-auto-back.webp"
+    ],
+    "sides": [
+      "back",
+      "front"
+    ],
+    "title": "2022 Finest Chas McCormick",
+    "details": {
+      "sport": "Baseball",
+      "year": "2022",
+      "manufacturer": "Topps",
+      "set": "Finest",
+      "insert": "Finest Autographs",
+      "parallel": "Blue Refractor",
+      "card_number": "FA-CH",
+      "serial": "016/150",
+      "autograph": "On-card (Topps Certified Autograph Issue)",
+      "team": "Houston Astros",
+      "condition_notes": "Ungraded, in a toploader inside a sleeve; sleeve glare softens the front photo."
+    },
+    "rookie": true,
+    "comp": {
+      "market_note": "No verified sold comp found for the Blue Refractor /150. Related active listings (Green /99 and Blue /150 copies) were asking prices, not sales.",
+      "match_quality": "none"
+    },
+    "shipping": "Free U.S. shipping",
+    "quantity": 1
+  },
+  {
+    "id": "tyson-bagent-2023-prizm-dp-110-purple-wave",
+    "name": "Tyson Bagent",
+    "status": "draft",
+    "category": "sports-cards",
+    "description": "2023 Panini Prizm Draft Picks #110, Purple Wave Prizm, rookie.",
+    "grade": "Raw",
+    "price": 799,
+    "images": [
+      "/cards/img/tyson-bagent-prizm-dp-front.webp",
+      "/cards/img/tyson-bagent-prizm-dp-back.webp"
+    ],
+    "sides": [
+      "back",
+      "front"
+    ],
+    "title": "2023 Prizm Draft Picks Tyson Bagent",
+    "details": {
+      "sport": "Football",
+      "year": "2023",
+      "manufacturer": "Panini",
+      "set": "Prizm Draft Picks",
+      "insert": "Base",
+      "parallel": "Purple Wave Prizm",
+      "card_number": "110",
+      "team": "Shepherd Rams (college uniform)",
+      "condition_notes": "Ungraded, raw in a penny sleeve. The left and bottom edges of the back are outside the photo."
+    },
+    "rookie": true,
+    "comp": {
+      "market_note": "No verified sold comp found. Purple Wave copies were listed at $3.70 (COMC) and $8.20 (eBay); both are asking prices.",
+      "match_quality": "none"
+    },
+    "shipping": "Free U.S. shipping",
+    "quantity": 1
+  },
+  {
+    "id": "romagnoli-2017-18-select-220-25",
+    "name": "Alessio Romagnoli",
+    "status": "draft",
+    "category": "sports-cards",
+    "description": "2017-18 Panini Select Soccer #220 Field Level, serial 01/25. Back photo only.",
+    "grade": "Raw",
+    "price": 0,
+    "images": [
+      "/cards/img/alessio-romagnoli-select-back.webp"
+    ],
+    "sides": [
+      "back"
+    ],
+    "title": "2017-18 Select Soccer Alessio Romagnoli",
+    "details": {
+      "sport": "Soccer",
+      "year": "2017-18",
+      "manufacturer": "Panini",
+      "set": "Select Soccer",
+      "insert": "Field Level",
+      "parallel": "Serial /25 Prizm (likely Zebra; front photo needed)",
+      "card_number": "220",
+      "serial": "01/25",
+      "team": "AC Milan",
+      "condition_notes": "Back photo only. Front not supplied."
+    },
+    "rookie": false,
+    "comp": {
+      "market_note": "Not researched until the parallel is confirmed from a front photo.",
+      "match_quality": "none"
+    },
+    "shipping": "Free U.S. shipping",
+    "quantity": 1
+  },
+  {
+    "id": "suarez-2025-prizm-cwc-global-graphs",
+    "name": "Luis Suárez",
+    "status": "draft",
+    "category": "sports-cards",
+    "description": "2025 Panini Prizm FIFA Club World Cup Global Graphs autograph, Inter Miami. Front photo only.",
+    "grade": "Raw",
+    "price": 0,
+    "images": [
+      "/cards/img/luis-suarez-global-graphs-front.webp"
+    ],
+    "sides": [
+      "front"
+    ],
+    "title": "2025 Prizm FIFA Club World Cup Luis Suárez",
+    "details": {
+      "sport": "Soccer",
+      "year": "2025",
+      "manufacturer": "Panini",
+      "set": "Prizm FIFA Club World Cup",
+      "insert": "Global Graphs autograph",
+      "parallel": "Unconfirmed (back photo needed for serial)",
+      "card_number": "GG-LS (per eBay listings; confirm on back)",
+      "autograph": "Yes, blue ink",
+      "team": "Inter Miami CF",
+      "condition_notes": "Front photo only. Back not supplied."
+    },
+    "rookie": false,
+    "comp": {
+      "market_note": "Active eBay asks ranged from $49.99 to $99.99 by parallel; no verified sale found. Price after the parallel is confirmed.",
+      "match_quality": "none"
+    },
+    "shipping": "Free U.S. shipping",
+    "quantity": 1
+  }
+]

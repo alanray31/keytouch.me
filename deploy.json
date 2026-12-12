@@ -32,7 +32,8 @@
     {
       "key": "app.js",
       "file": "app.js",
-      "content_type": "text/javascript"
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "public,max-age=60"
     },
     {
       "key": "cards",
@@ -48,7 +49,7 @@
     },
     {
       "key": "cards/app.js",
-      "file": "cards/app.js",
+      "file": "app.js",
       "content_type": "application/javascript; charset=utf-8",
       "cache_control": "public,max-age=60"
     },
@@ -79,6 +80,24 @@
       "content_type": "image/webp"
     },
     {
+      "key": "cards/img/alessio-romagnoli-select-back.webp",
+      "file": "cards/img/alessio-romagnoli-select-back.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/chas-mccormick-finest-auto-back.webp",
+      "file": "cards/img/chas-mccormick-finest-auto-back.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/chas-mccormick-finest-auto-front.webp",
+      "file": "cards/img/chas-mccormick-finest-auto-front.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
+    },
+    {
       "key": "cards/img/chris-olave-1.webp",
       "file": "cards/img/chris-olave-1.webp",
       "content_type": "image/webp",
@@ -91,6 +110,66 @@
       "cache_control": "public,max-age=604800"
     },
     {
+      "key": "cards/img/ebay/alessio-romagnoli-select-back.jpg",
+      "file": "cards/img/ebay/alessio-romagnoli-select-back.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/ebay/chas-mccormick-finest-auto-back.jpg",
+      "file": "cards/img/ebay/chas-mccormick-finest-auto-back.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/ebay/chas-mccormick-finest-auto-front.jpg",
+      "file": "cards/img/ebay/chas-mccormick-finest-auto-front.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/ebay/jaxon-smith-njigba-mosaic-auto-back.jpg",
+      "file": "cards/img/ebay/jaxon-smith-njigba-mosaic-auto-back.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/ebay/jaxon-smith-njigba-mosaic-auto-front.jpg",
+      "file": "cards/img/ebay/jaxon-smith-njigba-mosaic-auto-front.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/ebay/kenneth-walker-iii-onyx-auto-back.jpg",
+      "file": "cards/img/ebay/kenneth-walker-iii-onyx-auto-back.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/ebay/kenneth-walker-iii-onyx-auto-front.jpg",
+      "file": "cards/img/ebay/kenneth-walker-iii-onyx-auto-front.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/ebay/luis-suarez-global-graphs-front.jpg",
+      "file": "cards/img/ebay/luis-suarez-global-graphs-front.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/ebay/tyson-bagent-prizm-dp-back.jpg",
+      "file": "cards/img/ebay/tyson-bagent-prizm-dp-back.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/ebay/tyson-bagent-prizm-dp-front.jpg",
+      "file": "cards/img/ebay/tyson-bagent-prizm-dp-front.jpg",
+      "content_type": "image/jpeg",
+      "cache_control": "public,max-age=86400"
+    },
+    {
       "key": "cards/img/emmitt-smith-1.webp",
       "file": "cards/img/emmitt-smith-1.webp",
       "content_type": "image/webp",
@@ -101,6 +180,18 @@
       "file": "cards/img/emmitt-smith-2.webp",
       "content_type": "image/webp",
       "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/jaxon-smith-njigba-mosaic-auto-back.webp",
+      "file": "cards/img/jaxon-smith-njigba-mosaic-auto-back.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/jaxon-smith-njigba-mosaic-auto-front.webp",
+      "file": "cards/img/jaxon-smith-njigba-mosaic-auto-front.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
     },
     {
       "key": "cards/img/joe-nuxhall-1.webp",
@@ -125,6 +216,36 @@
       "file": "cards/img/jordan-lawlar-2.webp",
       "content_type": "image/webp",
       "cache_control": "public,max-age=604800"
+    },
+    {
+      "key": "cards/img/kenneth-walker-iii-onyx-auto-back.webp",
+      "file": "cards/img/kenneth-walker-iii-onyx-auto-back.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/kenneth-walker-iii-onyx-auto-front.webp",
+      "file": "cards/img/kenneth-walker-iii-onyx-auto-front.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/luis-suarez-global-graphs-front.webp",
+      "file": "cards/img/luis-suarez-global-graphs-front.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/tyson-bagent-prizm-dp-back.webp",
+      "file": "cards/img/tyson-bagent-prizm-dp-back.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
+    },
+    {
+      "key": "cards/img/tyson-bagent-prizm-dp-front.webp",
+      "file": "cards/img/tyson-bagent-prizm-dp-front.webp",
+      "content_type": "image/webp",
+      "cache_control": "public,max-age=86400"
     },
     {
       "key": "cards/img/yiddi-cappe-1.webp",
@@ -166,7 +287,7 @@
     },
     {
       "key": "cards/style.css",
-      "file": "cards/style.css",
+      "file": "style.css",
       "content_type": "text/css; charset=utf-8",
       "cache_control": "public,max-age=60"
     },
@@ -183,7 +304,8 @@
     {
       "key": "catalog.json",
       "file": "catalog.json",
-      "content_type": "application/json"
+      "content_type": "application/json; charset=utf-8",
+      "cache_control": "public,max-age=60"
     },
     {
       "key": "config.js",
@@ -193,12 +315,14 @@
     {
       "key": "index.html",
       "file": "index.html",
-      "content_type": "text/html"
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
     },
     {
       "key": "style.css",
       "file": "style.css",
-      "content_type": "text/css"
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "public,max-age=60"
     }
   ],
   "functions": [
@@ -214,7 +338,7 @@
   "smoke_tests": [
     {
       "url": "https://keytouch.me/",
-      "contains": "/config.js?v=2"
+      "contains": "/config.js?v=3"
     },
     {
       "url": "https://keytouch.me/cards/",
@@ -243,6 +367,14 @@
     {
       "url": "https://keytouch.me/404.html",
       "contains": "Page not found"
+    },
+    {
+      "url": "https://keytouch.me/cards/img/jaxon-smith-njigba-mosaic-auto-front.webp",
+      "contains": "WEBP"
+    },
+    {
+      "url": "https://keytouch.me/catalog.json",
+      "contains": "Im A Daisy"
     }
   ]
 }

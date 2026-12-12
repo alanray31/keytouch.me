@@ -1,72 +1,323 @@
-[
-  {
-    "id": "yiddi-cappe",
-    "name": "Yiddi Cappe",
-    "description": "2021 Bowman Heritage Chrome Yellow Refractor /75",
-    "grade": "PSA 9",
-    "cert": "75391871",
-    "price": 12900,
-    "images": [
-      "/cards/yiddi-cappe-1.webp",
-      "/cards/yiddi-cappe-2.webp"
+{
+  "cards": [
+    {
+      "id": "kw3-2022-onyx-vintage-vakw",
+      "category": "sports-cards",
+      "sport": "Football",
+      "name": "Kenneth Walker III",
+      "year": "2022",
+      "manufacturer": "Onyx Authenticated",
+      "set": "Onyx Vintage Football",
+      "insert": "Onyx Autograph (on-card)",
+      "parallel": "Base autograph (no serial number visible)",
+      "card_number": "VAKW",
+      "serial": "",
+      "autograph": "On-card, blue ink",
+      "rookie": false,
+      "team": "Michigan State Spartans (college uniform)",
+      "grade": "Raw",
+      "condition_notes": "Ungraded, stored in a toploader. Corners and edges look clean in the photos; surface not inspected under magnification.",
+      "description": "2022 Onyx Vintage Football on-card autograph, card VAKW, Michigan State.",
+      "images": [
+        {
+          "side": "front",
+          "src": "/cards/img/kenneth-walker-iii-onyx-auto-front.webp"
+        },
+        {
+          "side": "back",
+          "src": "/cards/img/kenneth-walker-iii-onyx-auto-back.webp"
+        }
+      ],
+      "status": "draft",
+      "sides": [
+        "back",
+        "front"
+      ],
+      "comp": {
+        "market_note": "No verified sold comp found for VAKW. One active eBay listing asked $23.50 + $6.67 shipping (an asking price, not a sale).",
+        "match_quality": "none"
+      }
+    },
+    {
+      "id": "jsn-2023-mosaic-331-green-swirl-auto-12-15",
+      "category": "sports-cards",
+      "sport": "Football",
+      "name": "Jaxon Smith-Njigba",
+      "year": "2023",
+      "manufacturer": "Panini",
+      "set": "Mosaic",
+      "insert": "Rookie Autographs",
+      "parallel": "Green Swirl Mosaic Prizm (FOTL)",
+      "card_number": "331",
+      "serial": "12/15",
+      "autograph": "On-card",
+      "rookie": true,
+      "team": "Seattle Seahawks",
+      "grade": "Raw",
+      "condition_notes": "Ungraded, in a toploader inside a sleeve. The top edge of the card is outside the front photo, so the top corners are not shown; reshoot before listing on eBay.",
+      "description": "2023 Panini Mosaic Rookie Autograph #331, Green Swirl, serial 12/15.",
+      "images": [
+        {
+          "side": "front",
+          "src": "/cards/img/jaxon-smith-njigba-mosaic-auto-front.webp"
+        },
+        {
+          "side": "back",
+          "src": "/cards/img/jaxon-smith-njigba-mosaic-auto-back.webp"
+        }
+      ],
+      "status": "draft",
+      "sides": [
+        "back",
+        "front"
+      ],
+      "comp": {
+        "market_note": "Exact card and parallel. The newest sale found is eight months old; shipping amounts were not shown.",
+        "match_quality": "exact",
+        "last_sold": {
+          "price": 23550,
+          "date": "2025-04-11",
+          "type": "Auction",
+          "grade": "Raw",
+          "source": "collectibles.com sales history (eBay)",
+          "url": "https://collectibles.com/2023-panini-mosaic-rookie-autographs-mosaic-green-swirl-331-jaxon-smith-njigba"
+        },
+        "range": {
+          "low": 10750,
+          "high": 23550,
+          "from": "2023-12-24",
+          "to": "2025-04-11",
+          "count": 4
+        }
+      }
+    },
+    {
+      "id": "chas-mccormick-2022-finest-fa-ch-blue-150",
+      "category": "sports-cards",
+      "sport": "Baseball",
+      "name": "Chas McCormick",
+      "year": "2022",
+      "manufacturer": "Topps",
+      "set": "Finest",
+      "insert": "Finest Autographs",
+      "parallel": "Blue Refractor",
+      "card_number": "FA-CH",
+      "serial": "016/150",
+      "autograph": "On-card (Topps Certified Autograph Issue)",
+      "rookie": true,
+      "team": "Houston Astros",
+      "grade": "Raw",
+      "condition_notes": "Ungraded, in a toploader inside a sleeve; sleeve glare softens the front photo.",
+      "description": "2022 Topps Finest Autographs FA-CH Blue Refractor, rookie, serial 016/150.",
+      "images": [
+        {
+          "side": "front",
+          "src": "/cards/img/chas-mccormick-finest-auto-front.webp"
+        },
+        {
+          "side": "back",
+          "src": "/cards/img/chas-mccormick-finest-auto-back.webp"
+        }
+      ],
+      "status": "draft",
+      "sides": [
+        "back",
+        "front"
+      ],
+      "comp": {
+        "market_note": "No verified sold comp found for the Blue Refractor /150. Related active listings (Green /99 and Blue /150 copies) were asking prices, not sales.",
+        "match_quality": "none"
+      }
+    },
+    {
+      "id": "tyson-bagent-2023-prizm-dp-110-purple-wave",
+      "category": "sports-cards",
+      "sport": "Football",
+      "name": "Tyson Bagent",
+      "year": "2023",
+      "manufacturer": "Panini",
+      "set": "Prizm Draft Picks",
+      "insert": "Base",
+      "parallel": "Purple Wave Prizm",
+      "card_number": "110",
+      "serial": "",
+      "autograph": "",
+      "rookie": true,
+      "team": "Shepherd Rams (college uniform)",
+      "grade": "Raw",
+      "condition_notes": "Ungraded, raw in a penny sleeve. The left and bottom edges of the back are outside the photo.",
+      "description": "2023 Panini Prizm Draft Picks #110, Purple Wave Prizm, rookie.",
+      "images": [
+        {
+          "side": "front",
+          "src": "/cards/img/tyson-bagent-prizm-dp-front.webp"
+        },
+        {
+          "side": "back",
+          "src": "/cards/img/tyson-bagent-prizm-dp-back.webp"
+        }
+      ],
+      "status": "draft",
+      "sides": [
+        "back",
+        "front"
+      ],
+      "comp": {
+        "market_note": "No verified sold comp found. Purple Wave copies were listed at $3.70 (COMC) and $8.20 (eBay); both are asking prices.",
+        "match_quality": "none"
+      }
+    },
+    {
+      "id": "romagnoli-2017-18-select-220-25",
+      "category": "sports-cards",
+      "sport": "Soccer",
+      "name": "Alessio Romagnoli",
+      "year": "2017-18",
+      "manufacturer": "Panini",
+      "set": "Select Soccer",
+      "insert": "Field Level",
+      "parallel": "Serial /25 Prizm (likely Zebra; front photo needed)",
+      "card_number": "220",
+      "serial": "01/25",
+      "autograph": "",
+      "rookie": false,
+      "team": "AC Milan",
+      "grade": "Raw",
+      "condition_notes": "Back photo only. Front not supplied.",
+      "description": "2017-18 Panini Select Soccer #220 Field Level, serial 01/25. Back photo only.",
+      "images": [
+        {
+          "side": "back",
+          "src": "/cards/img/alessio-romagnoli-select-back.webp"
+        }
+      ],
+      "status": "draft",
+      "sides": [
+        "back"
+      ],
+      "comp": {
+        "market_note": "Not researched until the parallel is confirmed from a front photo.",
+        "match_quality": "none"
+      }
+    },
+    {
+      "id": "suarez-2025-prizm-cwc-global-graphs",
+      "category": "sports-cards",
+      "sport": "Soccer",
+      "name": "Luis Suárez",
+      "year": "2025",
+      "manufacturer": "Panini",
+      "set": "Prizm FIFA Club World Cup",
+      "insert": "Global Graphs autograph",
+      "parallel": "Unconfirmed (back photo needed for serial)",
+      "card_number": "GG-LS (per eBay listings; confirm on back)",
+      "serial": "",
+      "autograph": "Yes, blue ink",
+      "rookie": false,
+      "team": "Inter Miami CF",
+      "grade": "Raw",
+      "condition_notes": "Front photo only. Back not supplied.",
+      "description": "2025 Panini Prizm FIFA Club World Cup Global Graphs autograph, Inter Miami. Front photo only.",
+      "images": [
+        {
+          "side": "front",
+          "src": "/cards/img/luis-suarez-global-graphs-front.webp"
+        }
+      ],
+      "status": "draft",
+      "sides": [
+        "front"
+      ],
+      "comp": {
+        "market_note": "Active eBay asks ranged from $49.99 to $99.99 by parallel; no verified sale found. Price after the parallel is confirmed.",
+        "match_quality": "none"
+      }
+    },
+    {
+      "id": "yiddi-cappe",
+      "name": "Yiddi Cappe",
+      "description": "2021 Bowman Heritage Chrome Yellow Refractor /75",
+      "grade": "PSA 9",
+      "cert": "75391871",
+      "images": [
+        "/cards/yiddi-cappe-1.webp",
+        "/cards/yiddi-cappe-2.webp"
+      ],
+      "category": "sports-cards",
+      "status": "draft"
+    },
+    {
+      "id": "jordan-lawlar",
+      "name": "Jordan Lawlar",
+      "description": "2021 Bowman Draft 1st Bowman #BD194",
+      "grade": "PSA 10",
+      "cert": "74186965",
+      "images": [
+        "/cards/jordan-lawlar-1.webp",
+        "/cards/jordan-lawlar-2.webp"
+      ],
+      "category": "sports-cards",
+      "status": "draft"
+    },
+    {
+      "id": "chris-olave",
+      "name": "Chris Olave",
+      "description": "2022 Donruss Optic Elite Series Purple Stars /25",
+      "grade": "PSA 10",
+      "cert": "77825160",
+      "images": [
+        "/cards/chris-olave-1.webp",
+        "/cards/chris-olave-2.webp"
+      ],
+      "category": "sports-cards",
+      "status": "draft"
+    },
+    {
+      "id": "joe-nuxhall",
+      "name": "Joe Nuxhall",
+      "description": "1960 Topps #282",
+      "grade": "PSA 6",
+      "cert": "76610909",
+      "images": [
+        "/cards/joe-nuxhall-1.webp",
+        "/cards/joe-nuxhall-2.webp"
+      ],
+      "category": "sports-cards",
+      "status": "draft"
+    },
+    {
+      "id": "emmitt-smith",
+      "name": "Emmitt Smith",
+      "description": "2000 Collectors Edge Masters Legends /5000",
+      "grade": "PSA 8.5",
+      "cert": "76772876",
+      "images": [
+        "/cards/emmitt-smith-1.webp",
+        "/cards/emmitt-smith-2.webp"
+      ],
+      "category": "sports-cards",
+      "status": "draft"
+    }
+  ],
+  "apparel": {
+    "label": "Im A Daisy",
+    "categories": [
+      {
+        "id": "tshirts",
+        "name": "T-shirts",
+        "status": "coming_soon"
+      },
+      {
+        "id": "cutoffs",
+        "name": "Cutoff Shorts",
+        "status": "coming_soon"
+      },
+      {
+        "id": "pajamas",
+        "name": "Pajamas",
+        "status": "coming_soon"
+      }
     ],
-    "status": "draft",
-    "quantity": 1
-  },
-  {
-    "id": "jordan-lawlar",
-    "name": "Jordan Lawlar",
-    "description": "2021 Bowman Draft 1st Bowman #BD194",
-    "grade": "PSA 10",
-    "cert": "74186965",
-    "price": 6900,
-    "images": [
-      "/cards/jordan-lawlar-1.webp",
-      "/cards/jordan-lawlar-2.webp"
-    ],
-    "status": "draft",
-    "quantity": 1
-  },
-  {
-    "id": "chris-olave",
-    "name": "Chris Olave",
-    "description": "2022 Donruss Optic Elite Series Purple Stars /25",
-    "grade": "PSA 10",
-    "cert": "77825160",
-    "price": 8900,
-    "images": [
-      "/cards/chris-olave-1.webp",
-      "/cards/chris-olave-2.webp"
-    ],
-    "status": "draft",
-    "quantity": 1
-  },
-  {
-    "id": "joe-nuxhall",
-    "name": "Joe Nuxhall",
-    "description": "1960 Topps #282",
-    "grade": "PSA 6",
-    "cert": "76610909",
-    "price": 3900,
-    "images": [
-      "/cards/joe-nuxhall-1.webp",
-      "/cards/joe-nuxhall-2.webp"
-    ],
-    "status": "draft",
-    "quantity": 1
-  },
-  {
-    "id": "emmitt-smith",
-    "name": "Emmitt Smith",
-    "description": "2000 Collectors Edge Masters Legends /5000",
-    "grade": "PSA 8.5",
-    "cert": "76772876",
-    "price": 3900,
-    "images": [
-      "/cards/emmitt-smith-1.webp",
-      "/cards/emmitt-smith-2.webp"
-    ],
-    "status": "draft",
-    "quantity": 1
+    "note": "No apparel SKUs, sizes, prices or photos exist in the repository. Categories show as coming soon until real products are added."
   }
-]
+}

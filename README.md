@@ -11,12 +11,21 @@ Stripe handles payments.
 | `backend/staging/` | Source for the staging API |
 | `deploy.json` | Maps files to S3 keys, content types, and cache settings |
 | `infra/` | Deployment role |
+| `data/inventory.json` | Card records, sold comps and eBay data (source of truth; all drafts) |
+| `scripts/inventory.py` | Builds `site/catalog.json`, the eBay CSV and the DynamoDB seed |
+| `photos/originals/` | Untouched card photos (not deployed) |
 
 - The bucket has "staging" in its name, but **it serves the live site**.
-- The home page and `/cards/` use the production API. The home page shows draft cards from `catalog.json`,
-  with no prices or checkout. `/cards/` shows cards from the production table, which is empty.
-- Before selling a card, set its real price and add it to the production table. Never sell one at the
-  placeholder price in `catalog.json`.
+- `/` and `/cards/` share `site/app.js` and `site/style.css` (deploy.json maps `cards/app.js` and
+  `cards/style.css` to them). Both pages show live cards from the production API with prices, plus
+  "Coming soon" previews from `catalog.json`, which never carries prices.
+- Checkout takes up to 5 cards. The browser sends only card ids; the Lambda reads every price from the
+  table, reserves each card, and creates one Stripe Checkout Session with free U.S. shipping.
+- To put cards on sale: confirm prices in `data/inventory.json`, run
+  `python3 scripts/inventory.py seed --activate ID ...`, and write `data/dynamodb-seed.json` to the
+  production table (`keytouch-cards-prod`) only with the owner's approval. Cards missing a photo side
+  or a price cannot be activated.
+- Im A Daisy apparel (T-shirts, Cutoff Shorts, Pajamas) shows as coming soon until real products exist.
 - `404.html` is ready for missing pages. To use it, set CloudFront to show it for 403 and 404
   errors. Make that change in the `awsrepo` Terraform on the computer that has its state.
 - Stripe keys stay in AWS Secrets Manager. Never add them to this repository. The deployment role cannot
