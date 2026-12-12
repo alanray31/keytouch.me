@@ -10,7 +10,7 @@
 <meta property="og:description" content="Real photos, recent sold comps, free U.S. shipping and secure Stripe checkout.">
 <meta property="og:url" content="https://keytouch.me/cards/">
 <meta name="theme-color" content="#fdebe7">
-<link rel="stylesheet" href="/cards/style.css?v=3">
+<link rel="stylesheet" href="/cards/style.css?v=5">
 </head>
 <body data-page="shop">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +30,7 @@
   <div class="wrap">
     <span class="eyebrow">Sports Cards</span>
     <h1 style="font-size:clamp(38px,6vw,64px);margin:12px 0 10px">The card case</h1>
-    <p class="small" style="font-size:17px;max-width:620px">Every card is one of a kind and shown front and back. Tap a card for details and its most recent verified sale. Free U.S. shipping is included in every price.</p>
+    <p class="small" style="font-size:17px;max-width:620px">Every card is one of a kind and shown front and back. Tap a card for details and its most recent verified sale. Free U.S. shipping is included in every price. <strong>All sales are final: no returns or exchanges.</strong></p>
   </div>
 </section>
 <section class="band" style="padding-top:0">
@@ -48,18 +48,20 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>KEYTOUCH · run by Im A Daisy · P.O. Box 51, Eagle, Idaho</span><span>Free U.S. shipping on cards · Secure checkout by Stripe · <a href="tel:+17078182526">707-818-2526</a></span></div></footer>
+<footer><div class="wrap"><span>KEYTOUCH · run by Im A Daisy · P.O. Box 51, Eagle, Idaho</span><span><strong>All sales final · No returns</strong> · Free U.S. shipping by USPS · Secure checkout by Stripe · <a href="tel:+17078182526">707-818-2526</a></span></div></footer>
 
 <dialog id="detail" aria-label="Card details"></dialog>
 <dialog id="cart" class="drawer" aria-label="Cart"></dialog>
 
-<button id="chat-toggle" type="button" aria-label="Open Keytouch assistant">Ask Keytouch AI</button>
-<aside id="chat" hidden aria-label="Keytouch assistant">
-  <h3>Keytouch AI <button id="close" type="button" aria-label="Close">×</button></h3>
-  <div id="history" role="log" aria-live="polite">Hi! Ask me to find a card, player, sport or set.</div>
-  <form id="chat-form"><input id="message" maxlength="500" placeholder="What are you collecting?" aria-label="Message" required><button>Send</button></form>
+<button id="chat-toggle" type="button" aria-label="Ask Maggie, Keytouch's virtual assistant">Ask Maggie</button>
+<aside id="chat" hidden aria-label="Maggie, Keytouch's virtual assistant">
+  <h3><span>Maggie <small>Keytouch's virtual assistant</small></span> <button id="close" type="button" aria-label="Close">×</button></h3>
+  <div id="history" role="log" aria-live="polite"><p class="msg bot">Hi, I'm Maggie, Keytouch's virtual assistant. Ask me about our cards, shipping, checkout or the Im A Daisy line.</p></div>
+  <div id="suggest" class="suggest" aria-label="Suggested questions"></div>
+  <form id="chat-form"><input id="message" maxlength="500" placeholder="Ask Maggie a question" aria-label="Message" autocomplete="off" required><button>Send</button></form>
+  <p class="fine">Maggie is an AI assistant and can make mistakes. Please don't share card details or passwords.</p>
 </aside>
 <script src="/cards/config.js?v=3" defer></script>
-<script src="/cards/app.js?v=3" defer></script>
+<script src="/cards/app.js?v=5" defer></script>
 </body>
 </html>

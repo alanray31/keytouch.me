@@ -14,6 +14,7 @@ Stripe handles payments.
 | `data/inventory.json` | Card records, sold comps and eBay data (source of truth; all drafts) |
 | `scripts/inventory.py` | Builds `site/catalog.json`, the eBay CSV and the DynamoDB seed |
 | `photos/originals/` | Untouched card photos (not deployed) |
+| `knowledge/library.json` | Maggie's store facts, with source and verification date; `scripts/build_knowledge.py` builds `backend/prod/knowledge_data.py` |
 | `game/` | Polly & Piper 3D game source (Vite + Three.js); `npm run build` writes `site/polly/` and updates `deploy.json` |
 
 - The bucket has "staging" in its name, but **it serves the live site**.
@@ -35,6 +36,50 @@ Stripe handles payments.
   state is stored locally, not in AWS. This repository deploys only site files and Lambda code.
 - Copies of the original files and data are in `sites-archive-856551316572-us-east-1`, under
   `keytouch.me/2026-11-30/`. The Terraform for the archive is in `alanray31/be-fierce.com`.
+
+## Maggie, the virtual assistant
+
+Maggie answers shopper questions in the chat panel on `/` and `/cards/`, with suggested questions shoppers
+can tap. The browser sends only the message. `POST /assistant` (`backend/prod/handler.py`) passes it to
+`backend/prod/maggie.py`, which:
+
+1. Answers card-number, password, prompt-injection and secret or internal questions itself, without
+   calling the model.
+2. Builds the system prompt from the knowledge library and the live catalog. Only listed cards are
+   included, and drafts never are. If the catalog can't be read, Maggie is told not to state prices.
+3. Calls Bedrock Converse. The model is `MAGGIE_MODEL_ID`, falling back to `BEDROCK_MODEL_ID`, with the
+   default `amazon.nova-lite-v1:0`. A model that is denied or missing is skipped for 10 minutes.
+4. Removes card numbers, keys, ARNs and email addresses from the reply, and caps it at 1,200 characters.
+5. Logs only lengths, the model id and refusal reasons, never message text.
+
+**Knowledge library.** `knowledge/library.json` is the only source of store facts. Each entry has an
+`id`, `title`, `text`, `source`, `last_verified` and `status`:
+
+- `active` entries go into the prompt.
+- `unresolved` entries are policies the owner hasn't decided yet. They need a `needs` note. Maggie names
+  them only as topics she can't confirm, and points shoppers to 707-818-2526.
+
+To change a fact, edit the entry, set `last_verified` to the date it was confirmed and set `source`. Then
+run `python3 scripts/build_knowledge.py`, which writes `backend/prod/knowledge_data.py`, and run the tests.
+The build refuses prices, secrets, account ids and personal details, because prices come only from the
+live table. CI runs `build_knowledge.py check`.
+
+Unresolved today: returns and exchanges, handling and delivery time and carrier, sales tax, order status,
+and holds, offers and trades. Deciding these is the owner's call, not Maggie's.
+
+**Review before merging.**
+
+- Run `python3 -m unittest discover -s tests`. It needs no AWS access.
+- Run `AWS_PROFILE=<profile> python3 scripts/maggie_eval.py` to ask the real model the review questions.
+  This makes read-only Bedrock calls. Results from 2026-12-12 are in `docs/maggie-eval-2026-12-12.md`.
+
+**AWS.** Nothing new is needed for the default model. The API role already allows
+`amazon.nova-lite-v1:0`. To try another model, add an IAM grant for it in the `awsrepo` Terraform, then
+set `MAGGIE_MODEL_ID` on `keytouch-cards-prod-api`. Both are production changes that need the owner's
+approval.
+
+**Rollback.** Each deploy publishes the previous Lambda code as a version. Point the function back to that
+version, or revert the merge commit.
 
 ## Make a change
 

@@ -24,7 +24,9 @@ def load(env):
              "botocore.exceptions": types.SimpleNamespace(ClientError=ClientError)}
     spec = importlib.util.spec_from_file_location(f"{env}_handler", ROOT / f"backend/{env}/handler.py")
     module = importlib.util.module_from_spec(spec)
-    with mock.patch.dict(sys.modules, fakes), mock.patch.dict(os.environ, {"TABLE_NAME": "test"}):
+    with mock.patch.dict(sys.modules, fakes), mock.patch.dict(os.environ, {"TABLE_NAME": "test"}), \
+            mock.patch.object(sys, "path", [str(ROOT / f"backend/{env}"), *sys.path]):
+        sys.modules.pop("maggie", None); sys.modules.pop("knowledge_data", None)
         spec.loader.exec_module(module)
     return module
 
@@ -115,9 +117,10 @@ class Cart(unittest.TestCase):
         self.assertNotIn("line_items[2][quantity]", params)
         self.assertEqual(params["metadata[card_ids]"], "a,b")
         self.assertEqual(params["shipping_options[0][shipping_rate_data][fixed_amount][amount]"], "0")
-        self.assertEqual(params["shipping_options[0][shipping_rate_data][display_name]"], "Free U.S. shipping")
+        self.assertEqual(params["shipping_options[0][shipping_rate_data][display_name]"], "Free U.S. shipping (USPS)")
         self.assertEqual(params["shipping_address_collection[allowed_countries][0]"], "US")
         self.assertEqual(params["allowed_payment_method_types[0]"], "card")
+        self.assertIn("No returns", params["custom_text[submit][message]"])
         self.assertFalse(any(k.startswith("payment_method_types") for k in params), "removed by Stripe 2026-09-30")
 
     def test_stripe_failure_releases_every_card(self):
