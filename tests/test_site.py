@@ -80,6 +80,19 @@ class Site(unittest.TestCase):
         result = subprocess.run([sys.executable, str(ROOT / "scripts/inventory.py"), "check"], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_polly_and_piper_game_is_built_and_linked(self):
+        page = text("polly/index.html")
+        self.assertIn("Polly &amp; Piper", page)
+        self.assertNotIn("be-fierce.com", page)
+        self.assertIn('data-btn="kick"', page)
+        game = text("polly/assets/game.js")
+        for needle in ("Snowy Slopes", "Piper", "KeyF"):
+            self.assertIn(needle, game + text("polly/assets/polly.js"), needle)
+        self.assertIn('href="/polly/"', text("index.html"))
+        objects = {o["key"] for o in json.loads((ROOT / "deploy.json").read_text())["objects"]}
+        for key in ("polly", "polly/", "polly/index.html", "polly/assets/game.js", "polly/assets/three.js", "polly/assets/polly.css"):
+            self.assertIn(key, objects)
+
 
 if __name__ == "__main__":
     unittest.main()

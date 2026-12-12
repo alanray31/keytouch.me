@@ -14,6 +14,7 @@ Stripe handles payments.
 | `data/inventory.json` | Card records, sold comps and eBay data (source of truth; all drafts) |
 | `scripts/inventory.py` | Builds `site/catalog.json`, the eBay CSV and the DynamoDB seed |
 | `photos/originals/` | Untouched card photos (not deployed) |
+| `game/` | Polly & Piper 3D game source (Vite + Three.js); `npm run build` writes `site/polly/` and updates `deploy.json` |
 
 - The bucket has "staging" in its name, but **it serves the live site**.
 - `/` and `/cards/` share `site/app.js` and `site/style.css` (deploy.json maps `cards/app.js` and

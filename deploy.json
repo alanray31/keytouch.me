@@ -319,6 +319,54 @@
       "cache_control": "no-cache"
     },
     {
+      "key": "polly",
+      "file": "polly/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "polly/",
+      "file": "polly/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "polly/assets/game.js",
+      "file": "polly/assets/game.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "polly/assets/polly.css",
+      "file": "polly/assets/polly.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "polly/assets/polly.js",
+      "file": "polly/assets/polly.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "polly/assets/preview.webp",
+      "file": "polly/assets/preview.webp",
+      "content_type": "image/webp",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "polly/assets/three.js",
+      "file": "polly/assets/three.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "polly/index.html",
+      "file": "polly/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
       "key": "style.css",
       "file": "style.css",
       "content_type": "text/css; charset=utf-8",
@@ -375,6 +423,14 @@
     {
       "url": "https://keytouch.me/catalog.json",
       "contains": "Im A Daisy"
+    },
+    {
+      "url": "https://keytouch.me/polly/",
+      "contains": "Polly &amp; Piper"
+    },
+    {
+      "url": "https://keytouch.me/polly/assets/game.js",
+      "contains": "Piper"
     }
   ]
 }
