@@ -23,7 +23,7 @@ Stripe handles payments.
   table, reserves each card, and creates one Stripe Checkout Session with free U.S. shipping.
 - To put cards on sale: confirm prices in `data/inventory.json`, run
   `python3 scripts/inventory.py seed --activate ID ...`, and write `data/dynamodb-seed.json` to the
-  production table (`keytouch-cards-prod`) only with the owner's approval. Cards missing a photo side
+  production table (`keytouch-cards-prod-Inventory-CVXMF8F8GGXK`, from the Lambda's TABLE_NAME) only with the owner's approval. Cards missing a photo side
   or a price cannot be activated.
 - Im A Daisy apparel (T-shirts, Cutoff Shorts, Pajamas) shows as coming soon until real products exist.
 - `404.html` is ready for missing pages. To use it, set CloudFront to show it for 403 and 404
