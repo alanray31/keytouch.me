@@ -121,6 +121,9 @@ class Cart(unittest.TestCase):
         self.assertEqual(params["shipping_address_collection[allowed_countries][0]"], "US")
         self.assertEqual(params["allowed_payment_method_types[0]"], "card")
         self.assertIn("No returns", params["custom_text[submit][message]"])
+        self.assertEqual(params["automatic_tax[enabled]"], "true")
+        self.assertEqual(params["line_items[0][price_data][tax_behavior]"], "exclusive")
+        self.assertEqual(params["line_items[0][price_data][product_data][tax_code]"], "txcd_99999999")
         self.assertFalse(any(k.startswith("payment_method_types") for k in params), "removed by Stripe 2026-09-30")
 
     def test_stripe_failure_releases_every_card(self):

@@ -94,11 +94,10 @@
     {
       "id": "sales-tax",
       "title": "Sales tax",
-      "text": "",
-      "source": "Stripe Tax is not enabled on the account; no tax policy is published.",
+      "text": "Sales tax is calculated by Stripe at checkout from the buyer's shipping address and added on top of the card price. The exact tax, if any, is shown on the Stripe checkout page before paying.",
+      "source": "Owner (Alan) in chat, 2026-12-12; checkout code (Stripe Tax)",
       "last_verified": "2026-12-12",
-      "status": "unresolved",
-      "needs": "Owner asked for 10% sales tax (2026-12-12). Idaho is 6% and destination-based, so the rate and method must be confirmed and checkout updated before Maggie states a tax policy."
+      "status": "active"
     },
     {
       "id": "order-status",

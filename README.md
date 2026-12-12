@@ -27,6 +27,10 @@ Stripe handles payments.
   `python3 scripts/inventory.py seed --activate ID ...`, and write `data/dynamodb-seed.json` to the
   production table (`keytouch-cards-prod-Inventory-CVXMF8F8GGXK`, from the Lambda's TABLE_NAME) only with the owner's approval. Cards missing a photo side
   or a price cannot be activated.
+- Sales tax uses Stripe Tax (`automatic_tax`), based on the buyer's shipping address and added on top of the
+  price. Stripe only charges tax in states listed under Tax > Registrations in the Stripe Dashboard; with none,
+  tax is $0. Each sold card records `paid_tax`.
+- All sales are final (no returns). The policy is shown in bold on both pages, in the cart and on the Stripe page.
 - Im A Daisy apparel (T-shirts, Cutoff Shorts, Pajamas) shows as coming soon until real products exist.
 - `404.html` is ready for missing pages. To use it, set CloudFront to show it for 403 and 404
   errors. Make that change in the `awsrepo` Terraform on the computer that has its state.

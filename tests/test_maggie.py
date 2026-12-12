@@ -51,7 +51,7 @@ class Grounding(unittest.TestCase):
         system = maggie.build_system([ACTIVE])
         unresolved = json.loads((ROOT / "knowledge/library.json").read_text())
         titles = [e["title"] for e in unresolved["entries"] if e["status"] == "unresolved"]
-        self.assertIn("Sales tax", titles)
+        self.assertIn("Handling time and delivery estimate", titles)
         for t in titles:
             self.assertIn(t, system.split("KEYTOUCH FACTS:")[0])  # named only in the 'not confirmed' rule
             self.assertNotIn(f"- {t}:", system)                    # never given as a fact
@@ -75,7 +75,8 @@ class Grounding(unittest.TestCase):
         self.assertIn("All sales are final. Keytouch does not accept returns or exchanges.", system)
         self.assertIn("by USPS", system)
         self.assertIn("be-fierce.com email address", system)
-        self.assertNotIn("10%", system)  # tax not stated until checkout charges it
+        self.assertIn("calculated by Stripe at checkout from the buyer's shipping address", system)
+        self.assertNotRegex(system, r"\d+(\.\d+)?%")  # no fixed tax rate is ever stated
 
     def test_library_holds_no_prices_secrets_or_personal_data(self):
         text = json.dumps(knowledge_data.FACTS)
