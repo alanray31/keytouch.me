@@ -117,6 +117,8 @@ class Cart(unittest.TestCase):
         self.assertEqual(params["shipping_options[0][shipping_rate_data][fixed_amount][amount]"], "0")
         self.assertEqual(params["shipping_options[0][shipping_rate_data][display_name]"], "Free U.S. shipping")
         self.assertEqual(params["shipping_address_collection[allowed_countries][0]"], "US")
+        self.assertEqual(params["allowed_payment_method_types[0]"], "card")
+        self.assertFalse(any(k.startswith("payment_method_types") for k in params), "removed by Stripe 2026-09-30")
 
     def test_stripe_failure_releases_every_card(self):
         with mock.patch.object(self.api, "stripe", side_effect=OSError), \
