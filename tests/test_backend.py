@@ -157,6 +157,15 @@ class Cart(unittest.TestCase):
         self.assertEqual(items, [{"id": "a", "name": "A", "status": "active", "price": 2499,
                                   "comp": {"last_sold": {"price": 23550}}}])
 
+    def test_expired_hold_is_shown_for_sale(self):
+        now = int(time.time())
+        rows = [{"id": "x", "name": "X", "status": "reserved", "reserved_until": now - 5},
+                {"id": "y", "name": "Y", "status": "reserved", "reserved_until": now + 600}]
+        with mock.patch.object(self.api, "_scan_all", return_value=rows):
+            items = json.loads(self.api.handler(request("/catalog", method="GET"), None)["body"])["items"]
+        self.assertEqual({i["id"]: i["status"] for i in items}, {"x": "active", "y": "on_hold"})
+        self.assertFalse(any("reserved_until" in i for i in items))
+
 
 if __name__ == "__main__":
     unittest.main()

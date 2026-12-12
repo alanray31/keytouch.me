@@ -139,13 +139,16 @@ def _scan_all(limit=500):
 
 def catalog():
     try:
+        now = int(time.time())
         out = []
         for i in _scan_all():
             if i.get('status') not in LISTED:
                 continue  # drafts are never exposed
             row = {k: _plain(i[k]) for k in PUBLIC_FIELDS if k in i}
             if row['status'] == 'reserved':
-                row['status'] = 'on_hold'
+                # A hold whose window has passed can be reclaimed by checkout, so show it for sale
+                # even if Stripe's expiry webhook never arrived.
+                row['status'] = 'active' if int(i.get('reserved_until', 0)) < now else 'on_hold'
             out.append(row)
         out.sort(key=lambda r: (r['status'] != 'active', r.get('name', '')))
         r = response(200, {'items': out})
