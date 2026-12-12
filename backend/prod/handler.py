@@ -115,6 +115,7 @@ def handler(event, context):
 PUBLIC_FIELDS = ('id', 'name', 'description', 'grade', 'cert', 'price', 'images', 'status',
                  'category', 'title', 'details', 'rookie', 'comp', 'shipping', 'sides')
 MAX_CART = 5
+TAX_CODE = 'txcd_99999999'  # Stripe: General - Tangible Goods
 NO_RETURNS = 'All sales are final. No returns or exchanges.'  # Stripe metadata values are limited to 500 characters; 5 ids of <= 80 fit
 LISTED = ('active', 'reserved', 'sold')
 
@@ -263,6 +264,10 @@ def checkout(data):
         'shipping_options[0][shipping_rate_data][display_name]': 'Free U.S. shipping (USPS)',
         'shipping_options[0][shipping_rate_data][fixed_amount][amount]': '0',
         'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd',
+        'shipping_options[0][shipping_rate_data][tax_behavior]': 'exclusive',
+        # Stripe Tax: sales tax from the buyer's shipping address, added on top of the card price.
+        # Tax is only charged in states registered in the Stripe Dashboard (Tax > Registrations).
+        'automatic_tax[enabled]': 'true',
         'custom_text[submit][message]': NO_RETURNS + ' Tracking is emailed when your order ships by USPS.',
     }
     for n, item in enumerate(items):
@@ -270,6 +275,8 @@ def checkout(data):
         params.update({
             f'line_items[{n}][price_data][currency]': 'usd',
             f'line_items[{n}][price_data][unit_amount]': str(int(item['price'])),
+            f'line_items[{n}][price_data][tax_behavior]': 'exclusive',
+            f'line_items[{n}][price_data][product_data][tax_code]': TAX_CODE,
             f'line_items[{n}][price_data][product_data][name]': label[:250],
             f'line_items[{n}][quantity]': '1',
         })
@@ -396,7 +403,7 @@ def _mark_sold(cid, obj):
     try:
         D.update_item(
             Key={'id': cid},
-            UpdateExpression='SET #s=:sold, paid_session=:sid, paid_amount=:amt, paid_at=:t, payment_intent=:pi '
+            UpdateExpression='SET #s=:sold, paid_session=:sid, paid_amount=:amt, paid_at=:t, paid_tax=:tax, payment_intent=:pi '
                              'REMOVE reserved_until, reservation',
             # sold from our reservation, or a duplicate delivery of the same session
             ConditionExpression='(#s=:r AND checkout_session=:sid) OR (#s=:sold AND paid_session=:sid) '
@@ -404,6 +411,7 @@ def _mark_sold(cid, obj):
             ExpressionAttributeNames={'#s': 'status'},
             ExpressionAttributeValues={':sold': 'sold', ':r': 'reserved', ':sid': sid,
                                        ':amt': int(obj.get('amount_total') or 0), ':t': int(time.time()),
+                                       ':tax': int((obj.get('total_details') or {}).get('amount_tax') or 0),
                                        ':pi': obj.get('payment_intent') or ''})
         log.info('sold card=%s session=%s', cid, sid)
     except ClientError as e:

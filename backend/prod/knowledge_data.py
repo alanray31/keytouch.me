@@ -52,9 +52,14 @@ FACTS = [
   "text": "All sales are final. Keytouch does not accept returns or exchanges. Every card is shown front and back in real photos so shoppers can look closely before buying."
  },
  {
+  "id": "sales-tax",
+  "title": "Sales tax",
+  "text": "Sales tax is calculated by Stripe at checkout from the buyer's shipping address and added on top of the card price. The exact tax, if any, is shown on the Stripe checkout page before paying."
+ },
+ {
   "id": "order-status",
   "title": "Order status and tracking",
   "text": "There are no customer accounts. After payment, Stripe emails the receipt. Cards ship by USPS, and the tracking number is emailed from a be-fierce.com email address when the order ships. For other order questions, call or text 707-818-2526."
  }
 ]
-UNCONFIRMED_TOPICS = ["Handling time and delivery estimate", "Sales tax", "Holds, offers, trades and buying collections"]
+UNCONFIRMED_TOPICS = ["Handling time and delivery estimate", "Holds, offers, trades and buying collections"]
