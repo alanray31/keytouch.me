@@ -255,21 +255,45 @@
     const dlg = $(d);
     if (dlg) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
-  $('chat-toggle').onclick = () => { $('chat').hidden = false; $('message').focus(); };
-  $('close').onclick = () => { $('chat').hidden = true; };
-  $('chat-form').onsubmit = async e => {
-    e.preventDefault();
-    const m = $('message').value.trim();
-    if (!m) return;
+  // ---------- Maggie, the virtual assistant
+  const SUGGEST = ['What does Keytouch sell?', 'How does shipping work?', 'What cards are for sale right now?', 'Is checkout secure?', 'What is Im A Daisy?', 'How do I contact Keytouch?'];
+  let asking = false;
+  function say(who, text) {
+    const p = el('p', 'msg ' + who, text);
+    $('history').append(p);
+    $('history').scrollTop = $('history').scrollHeight;
+    return p;
+  }
+  function suggest(list) {
+    const box = $('suggest');
+    box.replaceChildren(...(list || []).slice(0, 4).map(q => {
+      const b = el('button', 'chip', q); b.type = 'button';
+      b.onclick = () => ask(q);
+      return b;
+    }));
+  }
+  async function ask(m) {
+    m = (m || '').trim();
+    if (!m || asking) return;
+    asking = true;
     $('message').value = '';
-    const h = $('history');
-    h.textContent += '\n\nYou: ' + m;
+    say('me', m);
+    const wait = say('bot typing', 'Maggie is typing…');
     try {
       const r = await fetch(API + '/assistant', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({message: m})});
-      const j = await r.json();
-      h.textContent += '\n\nKeytouch: ' + (j.reply || j.error || 'Unavailable');
-    } catch { h.textContent += '\n\nKeytouch: The assistant is temporarily unavailable.'; }
-    h.scrollTop = h.scrollHeight;
-  };
+      const j = await r.json().catch(() => ({}));
+      wait.remove();
+      say('bot', j.reply || j.error || 'Maggie is unavailable right now. You can call or text Keytouch at 707-818-2526.');
+      suggest(j.suggestions && j.suggestions.length ? SUGGEST.filter(q => q !== m).slice(0, 3) : []);
+    } catch {
+      wait.remove();
+      say('bot', 'Maggie is unavailable right now. You can call or text Keytouch at 707-818-2526.');
+    }
+    asking = false;
+  }
+  $('chat-toggle').onclick = () => { $('chat').hidden = false; $('message').focus(); };
+  $('close').onclick = () => { $('chat').hidden = true; $('chat-toggle').focus(); };
+  $('chat-form').onsubmit = e => { e.preventDefault(); ask($('message').value); };
+  suggest(SUGGEST);
   load();
 })();

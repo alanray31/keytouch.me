@@ -10,7 +10,7 @@
 <meta property="og:description" content="Sports cards with real photos, free U.S. shipping and secure checkout. Im A Daisy apparel coming soon.">
 <meta property="og:url" content="https://keytouch.me/">
 <meta name="theme-color" content="#fdebe7">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -114,13 +114,15 @@
 <dialog id="detail" aria-label="Card details"></dialog>
 <dialog id="cart" class="drawer" aria-label="Cart"></dialog>
 
-<button id="chat-toggle" type="button" aria-label="Open Keytouch assistant">Ask Keytouch AI</button>
-<aside id="chat" hidden aria-label="Keytouch assistant">
-  <h3>Keytouch AI <button id="close" type="button" aria-label="Close">×</button></h3>
-  <div id="history" role="log" aria-live="polite">Hi! Ask me to find a card, player, sport or set.</div>
-  <form id="chat-form"><input id="message" maxlength="500" placeholder="What are you collecting?" aria-label="Message" required><button>Send</button></form>
+<button id="chat-toggle" type="button" aria-label="Ask Maggie, Keytouch's virtual assistant">Ask Maggie</button>
+<aside id="chat" hidden aria-label="Maggie, Keytouch's virtual assistant">
+  <h3><span>Maggie <small>Keytouch's virtual assistant</small></span> <button id="close" type="button" aria-label="Close">×</button></h3>
+  <div id="history" role="log" aria-live="polite"><p class="msg bot">Hi, I'm Maggie, Keytouch's virtual assistant. Ask me about our cards, shipping, checkout or the Im A Daisy line.</p></div>
+  <div id="suggest" class="suggest" aria-label="Suggested questions"></div>
+  <form id="chat-form"><input id="message" maxlength="500" placeholder="Ask Maggie a question" aria-label="Message" autocomplete="off" required><button>Send</button></form>
+  <p class="fine">Maggie is an AI assistant and can make mistakes. Please don't share card details or passwords.</p>
 </aside>
 <script src="/config.js?v=3" defer></script>
-<script src="/app.js?v=3" defer></script>
+<script src="/app.js?v=4" defer></script>
 </body>
 </html>

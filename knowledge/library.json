@@ -1,0 +1,123 @@
+{
+  "_about": "Maggie's knowledge library: the only Keytouch facts she may use besides the live catalog. Each entry records where the fact comes from, when it was last checked against that source, and whether it is active. Prices and availability are NOT stored here; Maggie reads them from the live catalog. Edit this file, then run `python3 scripts/build_knowledge.py` (CI fails if backend/prod/knowledge_data.py is out of date). Entries with status 'unresolved' are never shown to the model as facts; Maggie says she can't confirm them and points to support.",
+  "version": 1,
+  "entries": [
+    {
+      "id": "about",
+      "title": "What Keytouch is",
+      "text": "Keytouch (keytouch.me) is a small online shop run by Im A Daisy. It sells sports cards: autographs, rookies and numbered parallels across football, baseball and soccer. Every card is one of a kind and is shown in real photos of the actual card, front and back when both are available.",
+      "source": "site/index.html (hero, categories), site/cards/index.html",
+      "last_verified": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "apparel",
+      "title": "Im A Daisy apparel",
+      "text": "Im A Daisy apparel is coming soon: T-shirts, cutoff shorts and pajamas. Sizes, prices and photos have not been posted yet, so none are for sale today.",
+      "source": "site/index.html (#daisy), site/catalog.json apparel categories (coming_soon)",
+      "last_verified": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "shipping",
+      "title": "Shipping",
+      "text": "Cards ship free within the United States; shipping is included in each card's price. Checkout accepts U.S. shipping addresses only. Cards ship in a penny sleeve, toploader and team bag.",
+      "source": "site/index.html (promise strip), backend/prod/handler.py (shipping_address_collection US, free shipping option)",
+      "last_verified": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "checkout",
+      "title": "Checkout and payment",
+      "text": "Checkout is handled on Stripe's secure hosted checkout page and accepts card payments. Keytouch never sees or stores card numbers. Up to 5 cards can be bought in one checkout. Cards in a checkout are held for about 30 minutes while the shopper pays; if checkout is cancelled or times out, the cards are released for sale again. Stripe emails the receipt after payment.",
+      "source": "backend/prod/handler.py (checkout, MAX_CART, SESSION_TTL, allowed_payment_method_types card), site/app.js (cart, success banner)",
+      "last_verified": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "photos-condition",
+      "title": "Photos and condition",
+      "text": "Listings show photos of the actual card. If only one side was photographed, the listing says so. Cards are raw (ungraded) unless a grade is shown; when a grading certificate number is listed, shoppers can verify it with the grading company. Condition notes come from the photos and are listed on each card's page.",
+      "source": "site/cards/index.html, site/app.js (detail view), data/inventory.json condition_notes",
+      "last_verified": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "sold-comps",
+      "title": "Sold comps on card pages",
+      "text": "Some card pages show the most recent verified sale of the same card from public sales records. These are for reference only and are not guarantees of value. When no verified sale was found, the page says so.",
+      "source": "site/cards/index.html (note), site/app.js compBlock",
+      "last_verified": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "coming-soon-cards",
+      "title": "Cards marked Coming soon",
+      "text": "Cards marked 'Coming soon' are previews and can't be bought yet. Only cards with a price and an Add to cart button are for sale.",
+      "source": "site/cards/index.html, site/app.js",
+      "last_verified": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "text": "Shoppers can call or text Keytouch at 707-818-2526. Mailing address: Keytouch, P.O. Box 51, Eagle, Idaho.",
+      "source": "site/index.html (#contact, footer) - business contact details supplied by the owner for the public site",
+      "last_verified": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "game",
+      "title": "Polly & Piper game",
+      "text": "Keytouch also has a free 3D browser game, Polly & Piper, at keytouch.me/polly. Polly and her friend Piper run, ski and kick soccer balls through eight worlds. It works on phones and computers.",
+      "source": "site/index.html (#play), site/polly/index.html",
+      "last_verified": "2026-12-12",
+      "status": "active"
+    },
+    {
+      "id": "returns",
+      "title": "Returns and exchanges",
+      "text": "",
+      "source": "No return or exchange policy is published on the site or approved in the repository.",
+      "last_verified": "2026-12-12",
+      "status": "unresolved",
+      "needs": "Owner to approve a return/exchange policy (e.g. accepted or not, time window, condition, who pays return shipping)."
+    },
+    {
+      "id": "shipping-time",
+      "title": "Handling and delivery time, carrier, tracking",
+      "text": "",
+      "source": "Not published. (The eBay draft CSV uses USPS Ground Advantage and 2-day handling, but that is an unapproved draft, not a store policy.)",
+      "last_verified": "2026-12-12",
+      "status": "unresolved",
+      "needs": "Owner to confirm handling time, carrier, tracking and delivery estimates."
+    },
+    {
+      "id": "sales-tax",
+      "title": "Sales tax",
+      "text": "",
+      "source": "Stripe Tax is not enabled on the account; no tax policy is published.",
+      "last_verified": "2026-12-12",
+      "status": "unresolved",
+      "needs": "Owner to decide whether sales tax is collected."
+    },
+    {
+      "id": "order-status",
+      "title": "Order status and accounts",
+      "text": "",
+      "source": "The site has no order lookup or customer accounts; there is no support email address on the site.",
+      "last_verified": "2026-12-12",
+      "status": "unresolved",
+      "needs": "Owner to confirm how shoppers check order status (phone/text only?) and whether to publish a support email."
+    },
+    {
+      "id": "card-hold-offers",
+      "title": "Holds, offers, trades and buying collections",
+      "text": "",
+      "source": "No policy published.",
+      "last_verified": "2026-12-12",
+      "status": "unresolved",
+      "needs": "Owner to confirm whether Keytouch accepts offers, trades, holds or buys cards."
+    }
+  ]
+}

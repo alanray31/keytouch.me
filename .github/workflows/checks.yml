@@ -20,6 +20,8 @@ jobs:
         run: scripts/install-ci-tools.sh
       - name: Check the manifest and sources
         run: python3 scripts/deploy.py check
+      - name: Check Maggie's knowledge library
+        run: python3 scripts/build_knowledge.py check
       - name: Run tests
         run: python3 -m unittest discover -s tests -v
       - name: Lint workflows and scripts

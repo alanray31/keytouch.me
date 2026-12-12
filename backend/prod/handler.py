@@ -4,7 +4,7 @@ Routes (matched by path suffix, so /stripe/webhook and /api/stripe/webhook both 
   GET  .../catalog    -> public listing (drafts never exposed)
   POST .../checkout   -> reserve 1-5 cards ({"id": ...} or {"ids": [...]}) and create one Stripe Checkout Session
   POST .../webhook    -> Stripe webhook (signature verified on the raw body)
-  POST .../assistant  -> Bedrock shopping assistant
+  POST .../assistant  -> Maggie, the Bedrock shopping assistant (maggie.py, knowledge_data.py)
 
 Card status lifecycle (single DynamoDB table, key 'id'):
   active -> reserved (checkout) -> sold (paid webhook)
@@ -12,11 +12,13 @@ Card status lifecycle (single DynamoDB table, key 'id'):
   sold is never relisted automatically, including after a refund.
 
 Env vars: TABLE_NAME, SITE_ORIGIN, STRIPE_SECRET_ARN, STRIPE_WEBHOOK_SECRET_ARN,
-          optional RETURN_PATH (default '/'), BEDROCK_MODEL_ID.
+          optional RETURN_PATH (default '/'), BEDROCK_MODEL_ID (fallback model), MAGGIE_MODEL_ID (preferred model).
 """
 import os, json, hmac, hashlib, time, urllib.request, urllib.parse, urllib.error, base64, logging
 import boto3
 from botocore.exceptions import ClientError
+
+import maggie
 
 log = logging.getLogger()
 log.setLevel(logging.INFO)
@@ -137,22 +139,26 @@ def _scan_all(limit=500):
     return items[:limit]
 
 
+def public_items():
+    """Rows the public may see: drafts never; expired holds shown as for sale; private fields removed."""
+    now = int(time.time())
+    out = []
+    for i in _scan_all():
+        if i.get('status') not in LISTED:
+            continue  # drafts are never exposed
+        row = {k: _plain(i[k]) for k in PUBLIC_FIELDS if k in i}
+        if row['status'] == 'reserved':
+            # Same rule as checkout's reclaim condition: needs a reserved_until that has passed,
+            # so a card isn't stuck on hold if Stripe's expiry webhook never arrived.
+            row['status'] = 'active' if 'reserved_until' in i and int(i['reserved_until']) < now else 'on_hold'
+        out.append(row)
+    out.sort(key=lambda r: (r['status'] != 'active', r.get('name', '')))
+    return out
+
+
 def catalog():
     try:
-        now = int(time.time())
-        out = []
-        for i in _scan_all():
-            if i.get('status') not in LISTED:
-                continue  # drafts are never exposed
-            row = {k: _plain(i[k]) for k in PUBLIC_FIELDS if k in i}
-            if row['status'] == 'reserved':
-                # A hold whose window has passed can be reclaimed by checkout, so show it for sale
-                # even if Stripe's expiry webhook never arrived.
-                # Same rule as checkout's reclaim condition: needs a reserved_until that has passed.
-                row['status'] = 'active' if 'reserved_until' in i and int(i['reserved_until']) < now else 'on_hold'
-            out.append(row)
-        out.sort(key=lambda r: (r['status'] != 'active', r.get('name', '')))
-        r = response(200, {'items': out})
+        r = response(200, {'items': public_items()})
         r['headers']['cache-control'] = 'public, max-age=20'
         return r
     except Exception:
@@ -162,27 +168,20 @@ def catalog():
 
 # ---------------------------------------------------------------- assistant
 def assistant(data):
+    """Maggie, the virtual assistant (maggie.py). The message text is never logged."""
     m = data.get('message', '')
     if not isinstance(m, str) or len(m) > 500 or not m.strip():
         return response(400, {'error': 'Message must be 1-500 characters'})
     try:
-        items = D.scan(ProjectionExpression='id,#n,description,grade,price,#s',
-                       ExpressionAttributeNames={'#n': 'name', '#s': 'status'}, Limit=50).get('Items', [])
-        inventory = [{'id': i.get('id'), 'name': i.get('name', ''), 'description': i.get('description', ''),
-                      'grade': i.get('grade', ''), 'price_cents': int(i.get('price', 0)), 'status': i.get('status', '')}
-                     for i in items if i.get('name') and i.get('status') == 'active']
-        model = os.environ.get('BEDROCK_MODEL_ID', 'amazon.nova-lite-v1:0')
-        prompt = ('You are the Keytouch Cards shopping concierge. Only recommend inventory listed below. '
-                  'Never claim verification, availability, prices or policies beyond the data. '
-                  'Do not request payment information. Be brief. Inventory: ' + json.dumps(inventory) +
-                  '\nCustomer: ' + m)
-        result = BED.converse(modelId=model, messages=[{'role': 'user', 'content': [{'text': prompt}]}],
-                              inferenceConfig={'maxTokens': 250, 'temperature': 0.2})
-        reply = ' '.join(x.get('text', '') for x in result['output']['message']['content'])
-        return response(200, {'reply': reply})
+        items, ok = public_items(), True
     except Exception:
-        log.exception('assistant_failed')
-        return response(503, {'error': 'AI assistant is unavailable; browse the catalog instead.'})
+        log.warning('maggie_catalog_unavailable')
+        items, ok = [], False
+    try:
+        return response(200, maggie.answer(m.strip(), items, BED, catalog_ok=ok))
+    except Exception as e:
+        log.warning('assistant_failed type=%s', type(e).__name__)
+        return response(503, {'error': 'Maggie is taking a short break. Browse the cards, or call or text Keytouch at 707-818-2526.'})
 
 
 # ---------------------------------------------------------------- checkout

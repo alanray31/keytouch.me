@@ -24,7 +24,9 @@ def load(env):
              "botocore.exceptions": types.SimpleNamespace(ClientError=ClientError)}
     spec = importlib.util.spec_from_file_location(f"{env}_handler", ROOT / f"backend/{env}/handler.py")
     module = importlib.util.module_from_spec(spec)
-    with mock.patch.dict(sys.modules, fakes), mock.patch.dict(os.environ, {"TABLE_NAME": "test"}):
+    with mock.patch.dict(sys.modules, fakes), mock.patch.dict(os.environ, {"TABLE_NAME": "test"}), \
+            mock.patch.object(sys, "path", [str(ROOT / f"backend/{env}"), *sys.path]):
+        sys.modules.pop("maggie", None); sys.modules.pop("knowledge_data", None)
         spec.loader.exec_module(module)
     return module
 
