@@ -1,7 +1,8 @@
 """Keytouch Cards API Lambda (API Gateway HTTP API, payload v2).
 
 Routes (matched by path suffix, so /stripe/webhook and /api/stripe/webhook both work):
-  POST .../checkout   -> reserve a card and create a Stripe Checkout Session
+  GET  .../catalog    -> public listing (drafts never exposed)
+  POST .../checkout   -> reserve 1-5 cards ({"id": ...} or {"ids": [...]}) and create one Stripe Checkout Session
   POST .../webhook    -> Stripe webhook (signature verified on the raw body)
   POST .../assistant  -> Bedrock shopping assistant
 
@@ -100,13 +101,17 @@ def handler(event, context):
 
 
 # ---------------------------------------------------------------- catalog (public read)
-PUBLIC_FIELDS = ('id', 'name', 'description', 'grade', 'cert', 'price', 'images', 'status')
+PUBLIC_FIELDS = ('id', 'name', 'description', 'grade', 'cert', 'price', 'images', 'status',
+                 'category', 'title', 'details', 'rookie', 'comp', 'shipping', 'sides')
+MAX_CART = 5  # Stripe metadata values are limited to 500 characters; 5 ids of <= 80 fit
 LISTED = ('active', 'reserved', 'sold')
 
 
 def _plain(v):
     if isinstance(v, list):
         return [_plain(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
     if hasattr(v, 'as_integer_ratio') and not isinstance(v, (int, float)):  # Decimal
         return int(v) if v == int(v) else float(v)
     return v
@@ -168,17 +173,27 @@ def assistant(data):
 
 
 # ---------------------------------------------------------------- checkout
-def checkout(data):
-    cid = data.get('id', '')
-    if not isinstance(cid, str) or not cid or len(cid) > 80:
-        return response(400, {'error': 'Invalid card'})
-    now = int(time.time())
+def _cart_ids(data):
+    """Return a de-duplicated list of 1..MAX_CART card ids, or None if the request is invalid."""
+    ids = data.get('ids', [data.get('id')] if 'id' in data else None)
+    if not isinstance(ids, list) or not 1 <= len(ids) <= MAX_CART:
+        return None
+    out = []
+    for cid in ids:
+        if not isinstance(cid, str) or not cid or len(cid) > 80 or ',' in cid:
+            return None
+        if cid not in out:
+            out.append(cid)
+    return out
+
+
+def _reserve(cid, token, now):
+    """active -> reserved, atomically. Returns the item, or raises LookupError if unavailable."""
+    item = D.get_item(Key={'id': cid}, ConsistentRead=True).get('Item')
+    if not item or item.get('status') not in ('active', 'reserved'):
+        raise LookupError(cid)
     try:
-        item = D.get_item(Key={'id': cid}, ConsistentRead=True).get('Item')
-        if not item or item.get('status') not in ('active', 'reserved'):
-            return response(409, {'error': 'Card not available'})
-        token = f'{cid}-{now}-{os.urandom(4).hex()}'
-        # Reserve atomically. A reservation whose window has passed (session long expired) can be reclaimed.
+        # A reservation whose window has passed (session long expired) can be reclaimed.
         D.update_item(
             Key={'id': cid},
             UpdateExpression='SET #s=:r, reserved_until=:u, reservation=:tok REMOVE checkout_session',
@@ -188,8 +203,31 @@ def checkout(data):
                                        ':now': now, ':tok': token})
     except ClientError as e:
         if e.response['Error']['Code'] == 'ConditionalCheckFailedException':
-            return response(409, {'error': 'Card already reserved'})
+            raise LookupError(cid)
+        raise
+    return item
+
+
+def checkout(data):
+    ids = _cart_ids(data)
+    if ids is None:
+        return response(400, {'error': 'Invalid card'})
+    now = int(time.time())
+    token = f'{now}-{os.urandom(6).hex()}'
+    items, held = [], []
+    try:
+        for cid in ids:
+            items.append(_reserve(cid, token, now))  # price always comes from the table, never the browser
+            held.append(cid)
+    except LookupError as e:
+        for cid in held:
+            _release(cid, token_val=token)
+        msg = 'Card already reserved' if len(ids) == 1 else f'A card in your cart is no longer available: {e.args[0]}'
+        return response(409, {'error': msg, 'unavailable': e.args[0]})
+    except Exception:
         log.exception('reserve_failed')
+        for cid in held:
+            _release(cid, token_val=token)
         return response(503, {'error': 'Checkout unavailable'})
 
     origin = os.environ['SITE_ORIGIN'].rstrip('/')
@@ -199,29 +237,41 @@ def checkout(data):
         'success_url': f'{origin}{ret}?payment=success&session_id={{CHECKOUT_SESSION_ID}}',
         'cancel_url': f'{origin}{ret}?payment=cancel',
         'expires_at': str(now + SESSION_TTL),
-        'client_reference_id': cid,
-        'line_items[0][price_data][currency]': 'usd',
-        'line_items[0][price_data][unit_amount]': str(int(item['price'])),
-        'line_items[0][price_data][product_data][name]': (str(item.get('name', 'Card')) + ' ' + str(item.get('grade', ''))).strip()[:250],
-        'line_items[0][quantity]': '1',
-        'metadata[card_id]': cid,
+        'client_reference_id': ids[0],
+        'metadata[card_id]': ids[0],           # kept for single-card sessions created before carts
+        'metadata[card_ids]': ','.join(ids),
         'metadata[reservation]': token,
-        'payment_intent_data[metadata][card_id]': cid,
+        'payment_intent_data[metadata][card_id]': ids[0],
+        'payment_intent_data[metadata][card_ids]': ','.join(ids),
         'payment_method_types[0]': 'card',
         'shipping_address_collection[allowed_countries][0]': 'US',
+        'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
+        'shipping_options[0][shipping_rate_data][display_name]': 'Free U.S. shipping',
+        'shipping_options[0][shipping_rate_data][fixed_amount][amount]': '0',
+        'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd',
     }
+    for n, item in enumerate(items):
+        label = (str(item.get('title') or item.get('name', 'Card')) + ' ' + str(item.get('grade', ''))).strip()
+        params.update({
+            f'line_items[{n}][price_data][currency]': 'usd',
+            f'line_items[{n}][price_data][unit_amount]': str(int(item['price'])),
+            f'line_items[{n}][price_data][product_data][name]': label[:250],
+            f'line_items[{n}][quantity]': '1',
+        })
     try:
         session = stripe('POST', '/checkout/sessions', params, idem='keytouch-' + token)
     except Exception:
-        log.exception('stripe_session_failed card=%s', cid)
-        _release(cid, token_val=token)  # don't leave the card stuck reserved
+        log.exception('stripe_session_failed cards=%s', ','.join(ids))
+        for cid in ids:
+            _release(cid, token_val=token)  # don't leave cards stuck reserved
         return response(503, {'error': 'Checkout unavailable; please try later'})
-    try:  # record session id so expiry/failure webhooks can release only *this* reservation
-        D.update_item(Key={'id': cid}, UpdateExpression='SET checkout_session=:sid',
-                      ConditionExpression='reservation=:tok',
-                      ExpressionAttributeValues={':sid': session['id'], ':tok': token})
-    except ClientError:
-        log.warning('session_link_skipped card=%s', cid)
+    for cid in ids:  # record session id so expiry/failure webhooks can release only *this* reservation
+        try:
+            D.update_item(Key={'id': cid}, UpdateExpression='SET checkout_session=:sid',
+                          ConditionExpression='reservation=:tok',
+                          ExpressionAttributeValues={':sid': session['id'], ':tok': token})
+        except ClientError:
+            log.warning('session_link_skipped card=%s', cid)
     return response(200, {'url': session['url']})
 
 
@@ -281,42 +331,49 @@ def webhook(event, raw):
     return response(200, {'received': True})
 
 
+def card_ids(metadata):
+    """Card ids from Stripe metadata: 'card_ids' (comma list) for carts, else the older single 'card_id'."""
+    md = metadata or {}
+    raw = md.get('card_ids') or md.get('card_id') or ''
+    return [c for c in raw.split(',') if c][:MAX_CART]
+
+
 def handle_event(etype, obj):
     if etype.startswith('checkout.session.'):
-        cid = (obj.get('metadata') or {}).get('card_id')
-        if not cid:
-            return
         sid = obj.get('id')
-        if etype in ('checkout.session.completed', 'checkout.session.async_payment_succeeded'):
-            if obj.get('payment_status') == 'paid':
-                _mark_sold(cid, obj)
-            elif etype == 'checkout.session.completed':
-                # Delayed payment method: hold the card for up to 7 days pending the async result.
-                try:
-                    D.update_item(Key={'id': cid}, UpdateExpression='SET reserved_until=:u',
-                                  ConditionExpression='#s=:r AND checkout_session=:sid',
-                                  ExpressionAttributeNames={'#s': 'status'},
-                                  ExpressionAttributeValues={':u': int(time.time()) + 7 * 86400, ':r': 'reserved', ':sid': sid})
-                except ClientError as e:
-                    if e.response['Error']['Code'] != 'ConditionalCheckFailedException':
-                        raise
-        elif etype in ('checkout.session.expired', 'checkout.session.async_payment_failed'):
-            _release(cid, session_id=sid)
+        for cid in card_ids(obj.get('metadata')):
+            if etype in ('checkout.session.completed', 'checkout.session.async_payment_succeeded'):
+                if obj.get('payment_status') == 'paid':
+                    _mark_sold(cid, obj)
+                elif etype == 'checkout.session.completed':
+                    # Delayed payment method: hold the card for up to 7 days pending the async result.
+                    try:
+                        D.update_item(Key={'id': cid}, UpdateExpression='SET reserved_until=:u',
+                                      ConditionExpression='#s=:r AND checkout_session=:sid',
+                                      ExpressionAttributeNames={'#s': 'status'},
+                                      ExpressionAttributeValues={':u': int(time.time()) + 7 * 86400, ':r': 'reserved', ':sid': sid})
+                    except ClientError as e:
+                        if e.response['Error']['Code'] != 'ConditionalCheckFailedException':
+                            raise
+            elif etype in ('checkout.session.expired', 'checkout.session.async_payment_failed'):
+                _release(cid, session_id=sid)
         return
     if etype == 'charge.refunded':
-        cid = (obj.get('metadata') or {}).get('card_id')
-        if not cid and obj.get('payment_intent'):
+        ids = card_ids(obj.get('metadata'))
+        if not ids and obj.get('payment_intent'):
             pi = stripe('GET', '/payment_intents/' + urllib.parse.quote(obj['payment_intent']))
-            cid = (pi.get('metadata') or {}).get('card_id')
-        if not cid:
+            ids = card_ids(pi.get('metadata'))
+        if not ids:
             log.warning('refund_without_card charge=%s', obj.get('id'))
             return
         state = 'full' if obj.get('refunded') else 'partial'
-        # Record only. A refunded unique card is NOT relisted automatically; the owner decides.
-        D.update_item(Key={'id': cid}, UpdateExpression='SET refund_status=:s, refunded_amount=:a, refund_charge=:c',
-                      ConditionExpression='attribute_exists(id)',
-                      ExpressionAttributeValues={':s': state, ':a': int(obj.get('amount_refunded', 0)), ':c': obj.get('id')})
-        log.info('refund_recorded card=%s state=%s', cid, state)
+        for cid in ids:
+            # Record only. A refunded unique card is NOT relisted automatically; the owner decides.
+            # For a multi-card order the amount is the order's refunded total.
+            D.update_item(Key={'id': cid}, UpdateExpression='SET refund_status=:s, refunded_amount=:a, refund_charge=:c',
+                          ConditionExpression='attribute_exists(id)',
+                          ExpressionAttributeValues={':s': state, ':a': int(obj.get('amount_refunded', 0)), ':c': obj.get('id')})
+            log.info('refund_recorded card=%s state=%s', cid, state)
 
 
 def _mark_sold(cid, obj):

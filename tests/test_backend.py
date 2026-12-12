@@ -68,5 +68,93 @@ class Api(unittest.TestCase):
         self.assertEqual(items, [{"id": "2", "name": "Held", "status": "on_hold"}])
 
 
+class Cart(unittest.TestCase):
+    """Cart checkout and webhook paths of the production handler, with a fake table and Stripe."""
+
+    def setUp(self):
+        self.api = load("prod")
+        self.api.D = mock.MagicMock()
+        self.rows = {"a": {"id": "a", "name": "A", "status": "active", "price": 2499, "grade": "Raw"},
+                     "b": {"id": "b", "name": "B", "status": "active", "price": 18900, "grade": "Raw"},
+                     "d": {"id": "d", "name": "D", "status": "draft", "price": 100}}
+        self.api.D.get_item.side_effect = lambda Key, **kw: {"Item": self.rows.get(Key["id"])}
+        env = mock.patch.dict(os.environ, {"SITE_ORIGIN": "https://keytouch.me"})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def post(self, body):
+        return self.api.handler(request("/checkout", json.dumps(body)), None)
+
+    def test_rejects_bad_carts(self):
+        for body in ({}, {"ids": []}, {"ids": ["a"] * 6 + ["b"]}, {"ids": "a"}, {"ids": ["a,b"]}, {"id": 5}):
+            with self.subTest(body):
+                self.assertEqual(self.post(body)["statusCode"], 400)
+
+    def test_draft_cards_cannot_be_bought(self):
+        with mock.patch.object(self.api, "stripe") as stripe:
+            self.assertEqual(self.post({"id": "d"})["statusCode"], 409)
+            self.assertEqual(self.post({"ids": ["missing"]})["statusCode"], 409)
+        stripe.assert_not_called()
+
+    def test_unavailable_card_releases_the_rest_of_the_cart(self):
+        with mock.patch.object(self.api, "stripe") as stripe, mock.patch.object(self.api, "_release") as release:
+            result = self.post({"ids": ["a", "b", "d"]})
+        self.assertEqual(result["statusCode"], 409)
+        self.assertEqual(json.loads(result["body"])["unavailable"], "d")
+        self.assertEqual([c.args[0] for c in release.call_args_list], ["a", "b"])
+        stripe.assert_not_called()
+
+    def test_session_uses_table_prices_and_free_us_shipping(self):
+        session = {"id": "cs_test_1", "url": "https://checkout.stripe.com/c/pay/cs_test_1"}
+        with mock.patch.object(self.api, "stripe", return_value=session) as stripe:
+            result = self.post({"ids": ["a", "b", "a"], "price": 1})
+        self.assertEqual(result["statusCode"], 200)
+        params = stripe.call_args.args[2]
+        self.assertEqual(params["line_items[0][price_data][unit_amount]"], "2499")
+        self.assertEqual(params["line_items[1][price_data][unit_amount]"], "18900")
+        self.assertNotIn("line_items[2][quantity]", params)
+        self.assertEqual(params["metadata[card_ids]"], "a,b")
+        self.assertEqual(params["shipping_options[0][shipping_rate_data][fixed_amount][amount]"], "0")
+        self.assertEqual(params["shipping_options[0][shipping_rate_data][display_name]"], "Free U.S. shipping")
+        self.assertEqual(params["shipping_address_collection[allowed_countries][0]"], "US")
+
+    def test_stripe_failure_releases_every_card(self):
+        with mock.patch.object(self.api, "stripe", side_effect=OSError), \
+                mock.patch.object(self.api, "_release") as release, self.assertLogs(level="ERROR"):
+            self.assertEqual(self.post({"ids": ["a", "b"]})["statusCode"], 503)
+        self.assertEqual(sorted(c.args[0] for c in release.call_args_list), ["a", "b"])
+
+    def test_paid_session_marks_each_card_sold_and_unpaid_does_not(self):
+        obj = {"id": "cs_1", "payment_status": "paid", "metadata": {"card_ids": "a,b"}, "amount_total": 21399}
+        with mock.patch.object(self.api, "_mark_sold") as sold:
+            self.api.handle_event("checkout.session.completed", obj)
+            self.api.handle_event("checkout.session.completed", obj)  # duplicate delivery
+            self.api.handle_event("checkout.session.completed", {**obj, "payment_status": "unpaid"})
+        self.assertEqual([c.args[0] for c in sold.call_args_list], ["a", "b", "a", "b"])
+
+    def test_duplicate_paid_event_is_a_no_op(self):
+        err = ClientError()
+        err.response = {"Error": {"Code": "ConditionalCheckFailedException"}}
+        self.api.ClientError = ClientError
+        self.api.D.update_item.side_effect = err
+        with self.assertLogs(level="ERROR"):
+            self.api._mark_sold("a", {"id": "cs_1"})  # logged for review, no exception, so Stripe gets 200
+
+    def test_expired_session_releases_cards_and_old_single_card_metadata_still_works(self):
+        with mock.patch.object(self.api, "_release") as release:
+            self.api.handle_event("checkout.session.expired", {"id": "cs_2", "metadata": {"card_ids": "a,b"}})
+            self.api.handle_event("checkout.session.expired", {"id": "cs_3", "metadata": {"card_id": "a"}})
+        self.assertEqual([c.args[0] for c in release.call_args_list], ["a", "b", "a"])
+
+    def test_catalog_returns_listing_details(self):
+        from decimal import Decimal
+        rows = [{"id": "a", "name": "A", "status": "active", "price": Decimal(2499),
+                 "comp": {"last_sold": {"price": Decimal(23550)}}, "reservation": "secret"}]
+        with mock.patch.object(self.api, "_scan_all", return_value=rows):
+            items = json.loads(self.api.handler(request("/catalog", method="GET"), None)["body"])["items"]
+        self.assertEqual(items, [{"id": "a", "name": "A", "status": "active", "price": 2499,
+                                  "comp": {"last_sold": {"price": 23550}}}])
+
+
 if __name__ == "__main__":
     unittest.main()
