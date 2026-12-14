@@ -1,15 +1,16 @@
 {
   "name": "keytouch-polly",
   "version": "2.0.0",
-  "description": "Fierce Polly & Piper: 3D platformer on keytouch.me/polly/ (built into ../site/polly)",
+  "description": "Keytouch games: Polly & Piper (keytouch.me/polly/) and Penny & Pigpool (keytouch.me/penny/), built into ../site",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/manifest.mjs",
+    "build": "tsc --noEmit && vite build && vite build -c vite.penny.config.ts && node scripts/manifest.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "dev:penny": "vite --open /penny/"
   },
   "dependencies": {
     "three": "^0.170.0"

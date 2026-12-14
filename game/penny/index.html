@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Penny &amp; Pigpool | Keytouch</title>
+<meta name="description" content="Penny &amp; Pigpool: a free, family-friendly 3D foam-dart arcade game on Keytouch. Pop wind-up Oinkbots, balloons and practice targets across four arcade modes. Plays in your browser on phones and computers.">
+<meta name="theme-color" content="#2b1a1f">
+<link rel="canonical" href="https://keytouch.me/penny/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Penny &amp; Pigpool | Keytouch">
+<meta property="og:description" content="Pop wind-up toy bots with foam darts in a bright 3D arcade game. Free, no account needed.">
+<meta property="og:url" content="https://keytouch.me/penny/">
+<link rel="stylesheet" href="/src/styles/base.css">
+<link rel="stylesheet" href="/src/styles/penny.css">
+</head>
+<body data-route="penny" class="penny-page">
+<a class="skip" href="#penny-info">Skip to game information</a>
+
+<main id="main">
+  <section class="pg" id="game" aria-label="Penny and Pigpool game">
+    <canvas class="pg-canvas" data-canvas aria-hidden="true" tabindex="-1"></canvas>
+
+    <!-- Aim -->
+    <div class="crosshair" data-crosshair hidden aria-hidden="true"><i></i><b class="hitx"></b></div>
+    <div class="scope" data-scope hidden aria-hidden="true"><div class="scope-ring"><i class="h"></i><i class="v"></i><span>TOY SCOPE</span></div></div>
+    <div class="popfx" data-popfx aria-hidden="true"></div>
+    <div class="count" data-count aria-hidden="true"></div>
+
+    <!-- HUD -->
+    <div class="pg-hud" data-hud hidden>
+      <div class="hud-l">
+        <div class="hud-score"><span class="lbl">Score</span><strong data-h="score">0</strong></div>
+        <div class="hud-row">
+          <span class="chip" data-h="mode">Six-Shot Popper</span>
+          <span class="chip streak" data-h="streak" hidden></span>
+        </div>
+      </div>
+      <div class="hud-c">
+        <div class="timer" role="timer" aria-label="Time left"><span class="lbl">Time</span><b data-h="time">0:00</b></div>
+      </div>
+      <div class="hud-r">
+        <div class="pops" data-h="pops-wrap"><span class="lbl" data-h="pops-lbl">Pops</span> <b data-h="pops">0</b><span data-h="goal">/14</span></div>
+        <div class="hud-btns">
+          <button type="button" class="icon-btn" data-act="sound" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="icon-btn" data-act="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="ammo" data-h="ammo" aria-hidden="true"></div>
+    </div>
+
+    <!-- Pigpool's speech bubble -->
+    <div class="tip" data-tip hidden role="status" aria-live="polite">
+      <svg class="pig-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14 6 4l12 6zM38 14l4-10-12 6z" fill="#ec7f98"/><circle cx="24" cy="26" r="17" fill="#f7a8b8"/><ellipse cx="24" cy="31" rx="7.5" ry="5.5" fill="#f591a8"/><circle cx="21.2" cy="31" r="1.6" fill="#b9506a"/><circle cx="26.8" cy="31" r="1.6" fill="#b9506a"/><circle cx="17" cy="22" r="2.4" fill="#1b1620"/><circle cx="31" cy="22" r="2.4" fill="#1b1620"/><path d="M14 40c5 4 15 4 20 0" stroke="#3cc6c0" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <p><b>Pigpool:</b> <span data-tip-text></span></p>
+    </div>
+
+    <!-- Touch controls -->
+    <div class="touch" data-touch hidden>
+      <div class="stick" data-stick aria-hidden="true"><div class="stick-base" data-stick-base><div class="stick-knob" data-stick-knob></div></div><span>Move</span></div>
+      <p class="aim-hint" aria-hidden="true">Drag to aim</p>
+      <div class="tbtns">
+        <button type="button" class="tbtn reload-btn" data-btn="reload" aria-label="Reload">&#8635;<small>Reload</small></button>
+        <button type="button" class="tbtn scope-btn" data-btn="scope" aria-label="Toy scope">&#9678;<small>Scope</small></button>
+        <button type="button" class="tbtn fire-btn" data-btn="fire" aria-label="Pop a foam dart">POP</button>
+      </div>
+    </div>
+
+    <div class="sr-only" aria-live="polite" data-announce></div>
+
+    <!-- Title -->
+    <div class="screen start" data-screen="start">
+      <div class="screen-card">
+        <a class="back" href="/">&larr; Keytouch</a>
+        <p class="eyebrow">Keytouch arcade</p>
+        <h1 class="title display">Penny <span>&amp; Pigpool</span></h1>
+        <p class="tag">A foam-dart arcade adventure</p>
+        <p class="loading" data-loading role="status">Loading the 3D arcade&hellip;</p>
+        <div class="screen-actions">
+          <button type="button" class="btn btn-primary big" data-act="levels" disabled>Play</button>
+          <button type="button" class="btn" data-act="campaign" disabled>Solo Campaign</button>
+        </div>
+        <div class="screen-actions">
+          <button type="button" class="btn small-btn" data-act="howto">How to play</button>
+          <button type="button" class="btn small-btn" data-act="settings">Settings</button>
+        </div>
+        <p class="best-line muted small" data-best-line></p>
+      </div>
+    </div>
+
+    <!-- Level select -->
+    <div class="screen" data-screen="levels" hidden role="dialog" aria-modal="true" aria-labelledby="levels-h">
+      <div class="screen-card wide">
+        <h2 id="levels-h" class="display title-sm">Pick a challenge</h2>
+        <button type="button" class="level campaign" data-act="campaign">
+          <span class="lv-mode">Solo Campaign</span>
+          <span class="lv-name">All four challenges in a row</span>
+          <span class="lv-meta">Clear each one to move on. Your scores add up.</span>
+          <span class="lv-best" data-best="campaign"></span>
+        </button>
+        <div class="levels" data-levels></div>
+        <p class="muted small">Best scores and stars are saved only in this browser (local storage). No account needed and nothing is sent anywhere.</p>
+        <div class="screen-actions"><button type="button" class="btn" data-act="title">Back</button></div>
+      </div>
+    </div>
+
+    <!-- How to play -->
+    <div class="screen" data-screen="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howto-h">
+      <div class="screen-card wide howto-card">
+        <h2 id="howto-h" class="display title-sm">How to play</h2>
+        <div class="pig-say"><svg class="pig-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14 6 4l12 6zM38 14l4-10-12 6z" fill="#ec7f98"/><circle cx="24" cy="26" r="17" fill="#f7a8b8"/><ellipse cx="24" cy="31" rx="7.5" ry="5.5" fill="#f591a8"/><circle cx="21.2" cy="31" r="1.6" fill="#b9506a"/><circle cx="26.8" cy="31" r="1.6" fill="#b9506a"/><circle cx="17" cy="22" r="2.4" fill="#1b1620"/><circle cx="31" cy="22" r="2.4" fill="#1b1620"/><path d="M14 40c5 4 15 4 20 0" stroke="#3cc6c0" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+          <p><b>Pigpool:</b> Oink! I'm Penny's guide. The targets are <b>Oinkbots</b>: wind-up toy robots, piggy party balloons and cardboard practice boards. Pop them with soft foam darts before the clock runs out. Don't worry, I'm never a target. I'll stay right behind Penny!</p>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>Computer</h3>
+            <p><b>Click</b> the game to aim with the mouse (press <kbd>Esc</kbd> to free it).</p>
+            <p><kbd>Click</kbd> / <kbd>Space</kbd> pop a dart &middot; <kbd>R</kbd> reload</p>
+            <p><kbd>Right-click</kbd> / <kbd>Q</kbd> toy scope (Scope Challenge)</p>
+            <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> step around &middot; arrow keys aim without a mouse</p>
+            <p><kbd>Esc</kbd> / <kbd>P</kbd> pause</p>
+          </div>
+          <div>
+            <h3>Phone or tablet</h3>
+            <p><b>Drag</b> anywhere to aim. Tap or hold <b>POP</b> to fire.</p>
+            <p>Use <b>&#8635;</b> to reload and <b>&#9678;</b> for the toy scope. The small stick steps Penny around.</p>
+            <p>Portrait and landscape both work. Aiming helps a little on touch screens.</p>
+          </div>
+        </div>
+        <h3>The four challenges</h3>
+        <ul class="modes" data-modes></ul>
+        <p class="muted small">Pop bots in a row to build a streak: every 3 pops raises your multiplier, up to &times;3. Farther pops are worth more.</p>
+        <div class="screen-actions"><button type="button" class="btn btn-primary" data-act="title">Got it</button></div>
+      </div>
+    </div>
+
+    <!-- Pause -->
+    <div class="screen" data-screen="pause" hidden role="dialog" aria-modal="true" aria-labelledby="pause-h">
+      <div class="screen-card">
+        <h2 id="pause-h" class="display title-sm">Paused</h2>
+        <p class="muted" data-pause-info></p>
+        <div class="screen-actions col">
+          <button type="button" class="btn btn-primary big" data-act="resume">Resume</button>
+          <button type="button" class="btn" data-act="restart">Restart level</button>
+          <button type="button" class="btn" data-act="settings">Settings</button>
+          <button type="button" class="btn" data-act="quit">Quit to title</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level results -->
+    <div class="screen" data-screen="results" hidden role="dialog" aria-modal="true" aria-labelledby="results-h">
+      <div class="screen-card">
+        <p class="eyebrow" data-r="mode"></p>
+        <h2 id="results-h" class="display title-sm" data-r="title">Level clear!</h2>
+        <p class="stars" data-r="stars"></p>
+        <p class="newbest" data-r="newbest" hidden>New personal best!</p>
+        <dl class="results">
+          <div><dt>Pops</dt><dd data-r="pops">0</dd></div>
+          <div><dt>Accuracy</dt><dd data-r="acc">0%</dd></div>
+          <div><dt>Score</dt><dd data-r="score">0</dd></div>
+          <div><dt>Time bonus</dt><dd data-r="tbonus">0</dd></div>
+          <div><dt>Aim bonus</dt><dd data-r="abonus">0</dd></div>
+          <div class="total"><dt>Total</dt><dd data-r="total">0</dd></div>
+        </dl>
+        <p class="muted small" data-r="note"></p>
+        <div class="screen-actions" data-r="actions"></div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="screen" data-screen="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settings-h">
+      <form class="screen-card settings" data-settings>
+        <h2 id="settings-h" class="display title-sm">Settings</h2>
+        <label class="row"><input type="checkbox" name="sound"> Sound effects</label>
+        <label>Volume <input type="range" name="volume" min="0" max="1" step="0.05"></label>
+        <label>Motion
+          <select name="motion">
+            <option value="system">Follow my device setting</option>
+            <option value="reduced">Reduced motion</option>
+            <option value="full">Full motion</option>
+          </select>
+        </label>
+        <label>Graphics
+          <select name="quality">
+            <option value="auto">Auto</option>
+            <option value="high">High (shadows)</option>
+            <option value="low">Low (saves battery)</option>
+          </select>
+        </label>
+        <label>Aim speed <input type="range" name="sensitivity" min="0.3" max="2.5" step="0.1"></label>
+        <label class="row"><input type="checkbox" name="invertY"> Invert up and down aim</label>
+        <label class="row"><input type="checkbox" name="leftHanded"> Left-handed touch buttons</label>
+        <p class="muted small">Settings and best scores are stored only in this browser.</p>
+        <div class="screen-actions">
+          <button type="button" class="btn" data-act="reset-scores">Reset best scores</button>
+          <button type="submit" class="btn btn-primary">Done</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- No WebGL / error -->
+    <div class="screen" data-screen="nogl" hidden>
+      <div class="screen-card">
+        <h2 class="display title-sm" data-nogl-title>3D isn't available here</h2>
+        <p data-nogl-text>Penny &amp; Pigpool needs WebGL, which this browser or device has turned off or doesn't support. Try another browser, or turn on hardware acceleration.</p>
+        <div class="screen-actions"><a class="btn" href="/">Keytouch home</a><a class="btn" href="/polly/">Play Polly &amp; Piper</a></div>
+      </div>
+    </div>
+    <noscript><div class="screen"><div class="screen-card"><h2>Turn on JavaScript to play</h2><p>Penny &amp; Pigpool runs in your browser and needs JavaScript.</p></div></div></noscript>
+  </section>
+
+  <section class="pg-info" id="penny-info" aria-labelledby="info-h">
+    <div class="wrap info-grid">
+      <div>
+        <p class="eyebrow">About the game</p>
+        <h2 id="info-h" class="display">Penny, Pigpool and a park full of Oinkbots.</h2>
+        <p>Penny is an adventurer with a toy foam-dart popper. Pigpool is her round pink pig buddy and guide: he trots behind her, cheers her on and shares tips, and he is never a target. The targets are wind-up toy robots, piggy party balloons and cardboard practice boards. Popped targets burst into confetti and stars.</p>
+        <h3>Four arcade challenges</h3>
+        <ul class="modes" data-modes-info></ul>
+        <p>The <b>Solo Campaign</b> links all four in a row and adds up your score.</p>
+      </div>
+      <div>
+        <h3>Controls</h3>
+        <p><b>Computer:</b> click the game to aim with the mouse, click or Space to pop, R to reload, right-click or Q for the toy scope, WASD to step, arrow keys to aim without a mouse, Esc to pause.</p>
+        <p><b>Touch:</b> drag to aim, tap or hold POP, &#8635; reloads, &#9678; opens the scope.</p>
+        <h3>Privacy</h3>
+        <p>No account, no ads and no tracking. Your best scores and settings stay in this browser's local storage, and you can clear them in Settings.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="kt-foot"><a href="/">Keytouch</a> &middot; run by Im A Daisy &middot; <a href="/polly/">Polly &amp; Piper</a> &middot; <a href="/cards/">Sports Cards</a></footer>
+<script type="module" src="/src/penny/main.ts"></script>
+</body>
+</html>

@@ -319,6 +319,48 @@
       "cache_control": "no-cache"
     },
     {
+      "key": "penny",
+      "file": "penny/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "penny/",
+      "file": "penny/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "penny/assets/game.js",
+      "file": "penny/assets/game.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "penny/assets/penny.css",
+      "file": "penny/assets/penny.css",
+      "content_type": "text/css; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "penny/assets/penny.js",
+      "file": "penny/assets/penny.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "penny/assets/three.js",
+      "file": "penny/assets/three.js",
+      "content_type": "application/javascript; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
+      "key": "penny/index.html",
+      "file": "penny/index.html",
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "no-cache"
+    },
+    {
       "key": "polly",
       "file": "polly/index.html",
       "content_type": "text/html; charset=utf-8",
@@ -431,6 +473,18 @@
     {
       "url": "https://keytouch.me/polly/assets/game.js",
       "contains": "Piper"
+    },
+    {
+      "url": "https://keytouch.me/penny/",
+      "contains": "Penny &amp; Pigpool"
+    },
+    {
+      "url": "https://keytouch.me/penny",
+      "contains": "Penny &amp; Pigpool"
+    },
+    {
+      "url": "https://keytouch.me/penny/assets/game.js",
+      "contains": "Pigpool"
     }
   ]
 }

@@ -93,6 +93,25 @@ class Site(unittest.TestCase):
         for key in ("polly", "polly/", "polly/index.html", "polly/assets/game.js", "polly/assets/three.js", "polly/assets/polly.css"):
             self.assertIn(key, objects)
 
+    def test_penny_and_pigpool_game_is_built_and_linked(self):
+        page = text("penny/index.html")
+        self.assertIn("Penny &amp; Pigpool", page)
+        self.assertIn('data-btn="fire"', page)
+        self.assertIn("local storage", page)
+        game = text("penny/assets/game.js")
+        for needle in ("Oinkbot", "Pigpool", "Six-Shot Popper", "AR-14 Rapid Popper", "Scope", "One-Shot"):
+            self.assertIn(needle, game + text("penny/assets/penny.js"), needle)
+        self.assertNotIn("stripe", (page + game).lower())
+        self.assertIn('href="/penny/"', text("index.html"))
+        objects = {o["key"] for o in json.loads((ROOT / "deploy.json").read_text())["objects"]}
+        for key in ("penny", "penny/", "penny/index.html", "penny/assets/game.js", "penny/assets/three.js",
+                    "penny/assets/penny.js", "penny/assets/penny.css"):
+            self.assertIn(key, objects)
+
+    def test_games_load_nothing_from_other_sites(self):
+        for page in ("polly/index.html", "penny/index.html"):
+            self.assertNotRegex(text(page), r'(src|href)="https?://(?!keytouch\.me)', page)
+
 
 if __name__ == "__main__":
     unittest.main()

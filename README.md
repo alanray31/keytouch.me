@@ -15,8 +15,13 @@ Stripe handles payments.
 | `scripts/inventory.py` | Builds `site/catalog.json`, the eBay CSV and the DynamoDB seed |
 | `photos/originals/` | Untouched card photos (not deployed) |
 | `knowledge/library.json` | Maggie's store facts, with source and verification date; `scripts/build_knowledge.py` builds `backend/prod/knowledge_data.py` |
-| `game/` | Polly & Piper 3D game source (Vite + Three.js); `npm run build` writes `site/polly/` and updates `deploy.json` |
+| `game/` | 3D game source (Vite + Three.js): Polly & Piper (`/polly/`) and Penny & Pigpool (`/penny/`); `npm run build` writes `site/polly/` and `site/penny/` and updates `deploy.json` |
 
+- **Penny & Pigpool** (`/penny/`, source in `game/src/penny/`) is a foam-dart arcade game with four modes
+  (Scope Challenge, AR-14 Rapid Popper, Six-Shot Popper, One-Shot Challenge) and a Solo Campaign. It uses no
+  network calls: best scores and settings live only in the browser's localStorage (`kt.penny.*`). All models
+  and sounds are built in code. Run `cd game && npm ci && npm test && npm run build`; open `/penny/?test=1`
+  locally for the `window.__penny` test hooks.
 - The bucket has "staging" in its name, but **it serves the live site**.
 - `/` and `/cards/` share `site/app.js` and `site/style.css` (deploy.json maps `cards/app.js` and
   `cards/style.css` to them). Both pages show live cards from the production API with prices, plus
