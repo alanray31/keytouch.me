@@ -153,6 +153,7 @@ dl.specs dt{color:var(--ink-soft)}dl.specs dd{margin:0;font-weight:600}
 #chat-form button{border:0;background:var(--rose);color:var(--white);border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer}
 
 /* Polly & Piper band */
+.piper-band{background:linear-gradient(160deg,#fff1e2 0%,#fbe0ea 55%,var(--cream) 100%)}
 .play-band{background:linear-gradient(160deg,#dbeaff 0%,#fdf6ff 60%,var(--cream) 100%)}
 .play{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
 .play .lead{color:var(--ink-soft);max-width:520px}

@@ -93,6 +93,15 @@ class Site(unittest.TestCase):
         for key in ("polly", "polly/", "polly/index.html", "polly/assets/game.js", "polly/assets/three.js", "polly/assets/polly.css"):
             self.assertIn(key, objects)
 
+    def test_piper_sandwich_feature_card_links_to_the_storefront(self):
+        page = text("index.html")
+        self.assertIn('id="piper-sandwich"', page)
+        self.assertIn('href="https://be-fierce.com/piper-sandwich/shop/"', page)
+        self.assertIn('src="/img/piper-sandwich.svg"', page)
+        self.assertTrue((SITE / "img/piper-sandwich.svg").is_file())
+        objects = {o["key"] for o in json.loads((ROOT / "deploy.json").read_text())["objects"]}
+        self.assertIn("img/piper-sandwich.svg", objects)
+
     def test_penny_and_pigpool_game_is_built_and_linked(self):
         page = text("penny/index.html")
         self.assertIn("Penny &amp; Pigpool", page)
