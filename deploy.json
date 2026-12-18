@@ -313,6 +313,12 @@
       "content_type": "text/javascript"
     },
     {
+      "key": "img/piper-sandwich.svg",
+      "file": "img/piper-sandwich.svg",
+      "content_type": "image/svg+xml",
+      "cache_control": "public, max-age=86400"
+    },
+    {
       "key": "index.html",
       "file": "index.html",
       "content_type": "text/html; charset=utf-8",
