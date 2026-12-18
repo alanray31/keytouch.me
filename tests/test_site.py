@@ -108,6 +108,14 @@ class Site(unittest.TestCase):
                     "penny/assets/penny.js", "penny/assets/penny.css"):
             self.assertIn(key, objects)
 
+    def test_piper_sandwich_card_links_to_the_storefront(self):
+        page = text("index.html")
+        self.assertIn('id="piper-sandwich"', page)
+        self.assertIn('href="https://be-fierce.com/piper-sandwich/shop/"', page)
+        self.assertIn("Made with love, one sandwich at a time.", page)
+        self.assertIn("Contains peanuts", page)
+        self.assertNotRegex(page, r'<img[^>]+piper', "no photo of Piper until the marketing images are approved")
+
     def test_games_load_nothing_from_other_sites(self):
         for page in ("polly/index.html", "penny/index.html"):
             self.assertNotRegex(text(page), r'(src|href)="https?://(?!keytouch\.me)', page)

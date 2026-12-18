@@ -158,6 +158,14 @@ dl.specs dt{color:var(--ink-soft)}dl.specs dd{margin:0;font-weight:600}
 .play .lead{color:var(--ink-soft);max-width:520px}
 .play img{width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow)}
 @media (max-width:820px){.play{grid-template-columns:1fr}}
+.piper-band{background:linear-gradient(160deg,#fff3e2 0%,#fde3ec 55%,#efe3f7 100%)}
+.piper{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.piper .lead{color:var(--ink-soft);max-width:520px}
+.piper-note{color:var(--ink-soft);font-size:14px;margin:0 0 20px}
+.piper-art{width:100%;height:auto;max-width:440px;justify-self:center;filter:drop-shadow(0 18px 24px #8e1b2426)}
+@media (prefers-reduced-motion:no-preference){.piper-art{animation:piper-bob 5s ease-in-out infinite}}
+@keyframes piper-bob{50%{transform:translateY(-6px) rotate(-1deg)}}
+@media (max-width:820px){.piper{grid-template-columns:1fr}.piper-art{max-width:320px}}
 
 /* Maggie */
 #chat h3 span{display:flex;flex-direction:column}#chat h3 small{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--ink-soft)}
